@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
@@ -24,6 +24,109 @@ function resolveChartSrc(src: string | Blob | undefined, slug: string): string {
     decoded = rawFilename;
   }
   return `/reports/${slug}/${encodeURIComponent(decoded)}`;
+}
+
+function extractTableData(children: React.ReactNode): {
+  headers: React.ReactNode[];
+  rows: React.ReactNode[][];
+} | null {
+  const sections = React.Children.toArray(children);
+  const headers: React.ReactNode[] = [];
+  const rows: React.ReactNode[][] = [];
+
+  for (const section of sections) {
+    if (!React.isValidElement<{ children?: React.ReactNode }>(section)) continue;
+    const tag = typeof section.type === "string" ? section.type : "";
+    const trList = React.Children.toArray(section.props.children);
+
+    if (tag === "thead") {
+      for (const tr of trList) {
+        if (!React.isValidElement<{ children?: React.ReactNode }>(tr)) continue;
+        const cells = React.Children.toArray(tr.props.children);
+        for (const cell of cells) {
+          if (React.isValidElement<{ children?: React.ReactNode }>(cell)) {
+            headers.push(cell.props.children);
+          }
+        }
+      }
+    } else if (tag === "tbody") {
+      for (const tr of trList) {
+        if (!React.isValidElement<{ children?: React.ReactNode }>(tr)) continue;
+        const rowCells: React.ReactNode[] = [];
+        const cells = React.Children.toArray(tr.props.children);
+        for (const cell of cells) {
+          if (React.isValidElement<{ children?: React.ReactNode }>(cell)) {
+            rowCells.push(cell.props.children);
+          }
+        }
+        if (rowCells.length > 0) rows.push(rowCells);
+      }
+    }
+  }
+
+  if (headers.length === 0 || rows.length === 0) return null;
+  return { headers, rows };
+}
+
+function ResponsiveTable({ children }: { children: React.ReactNode }) {
+  const parsed = extractTableData(children);
+
+  if (!parsed) {
+    return (
+      <div className="my-8 overflow-x-auto rounded-sm border border-hairline bg-white">
+        <table className="w-full border-collapse text-left text-[13.5px] leading-relaxed">
+          {children}
+        </table>
+      </div>
+    );
+  }
+
+  const { headers, rows } = parsed;
+
+  return (
+    <div className="my-8">
+      {/* Desktop: Classic multi-column financial table */}
+      <div className="hidden overflow-x-auto rounded-sm border border-hairline bg-white md:block">
+        <table className="w-full border-collapse text-left text-[13.5px] leading-relaxed">
+          {children}
+        </table>
+      </div>
+
+      {/* Mobile: Stacked editorial cards (zero horizontal drag) */}
+      <div className="space-y-3 md:hidden">
+        {rows.map((cells, rowIdx) => (
+          <div
+            key={rowIdx}
+            className="rounded-sm border border-hairline bg-white p-4"
+          >
+            {/* First column as card header */}
+            <div className="border-b border-hairline pb-2.5">
+              <p className="text-[11px] font-medium text-muted">
+                {headers[0]}
+              </p>
+              <div className="mt-0.5 text-[15px] font-bold leading-snug text-ink tabular-nums">
+                {cells[0]}
+              </div>
+            </div>
+
+            {/* Remaining columns stacked vertically */}
+            <dl className="mt-3 space-y-2.5">
+              {cells.slice(1).map((cell, colIdx) => (
+                <div key={colIdx} className="space-y-0.5">
+                  <dt className="text-[11px] font-semibold text-accent">
+                    {headers[colIdx + 1] ?? ""}
+                  </dt>
+                  <dd className="text-[13.5px] leading-relaxed text-ink/90 tabular-nums">
+                    {cell}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export function MarkdownRenderer({ content, slug }: MarkdownRendererProps) {
@@ -87,11 +190,7 @@ export function MarkdownRenderer({ content, slug }: MarkdownRendererProps) {
             ),
             hr: () => <hr className="my-12 border-hairline" />,
             table: ({ children }) => (
-              <div className="my-8 overflow-x-auto rounded-sm border border-hairline bg-white">
-                <table className="w-full min-w-[540px] border-collapse text-left text-[13.5px] leading-relaxed">
-                  {children}
-                </table>
-              </div>
+              <ResponsiveTable>{children}</ResponsiveTable>
             ),
             thead: ({ children }) => (
               <thead className="border-b border-hairline bg-paper text-xs font-semibold text-ink">
