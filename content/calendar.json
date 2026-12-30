@@ -108,6 +108,18 @@
     "summary": "2027년 첫 빅 6 고용 보고서. 임금 상승률 재가속 여부와 실업률 변화가 1월 FOMC 금리 결정의 핵심 입력값으로 작용."
   },
   {
+    "id": "2027-01-08-tsmc-monthly",
+    "date": "2027-01-08",
+    "timeKst": "14:30 KST",
+    "title": "TSMC 12월 월간 매출 발표",
+    "category": "earnings",
+    "ticker": "TSM",
+    "confirmed": true,
+    "importance": "normal",
+    "isBig6": false,
+    "summary": "4분기 전체 매출 확정치 선행 공개. AI 가속기 패키징(CoWoS) 가동률과 2027년 수주 모멘텀의 1차 바로미터."
+  },
+  {
     "id": "2027-01-13-cpi",
     "date": "2027-01-13",
     "timeKst": "22:30 KST",
@@ -116,6 +128,30 @@
     "importance": "high",
     "isBig6": true,
     "summary": "11월 근원 PCE 3.4% 이후 첫 물가 성적표. 주거비·슈퍼코어 서비스 인플레이션의 고착화 여부 확인."
+  },
+  {
+    "id": "2027-01-14-tsmc-q4",
+    "date": "2027-01-14",
+    "timeKst": "15:00 KST",
+    "title": "TSMC 4분기 실적 발표 및 2027년 CAPEX 가이던스",
+    "category": "earnings",
+    "ticker": "TSM",
+    "confirmed": true,
+    "importance": "high",
+    "isBig6": false,
+    "summary": "글로벌 AI 반도체 사이클의 풍향계. 2027년 설비투자(CAPEX) 규모, 2nm 수율·단가, 미 수출통제(S. 6088) 영향 코멘트가 SOX 방향성을 좌우."
+  },
+  {
+    "id": "2027-01-14-jpm-q4",
+    "date": "2027-01-14",
+    "timeKst": "개장 전 · 22:30 KST 콜",
+    "title": "JP모건 4분기 실적 발표 (4Q26 어닝시즌 공식 개막)",
+    "category": "earnings",
+    "ticker": "JPM",
+    "confirmed": true,
+    "importance": "high",
+    "isBig6": false,
+    "summary": "미국 4분기 어닝시즌 개막. 고금리 장기화 속 순이자이익(NII) 가이던스, 카드 연체율, IB 딜 파이프라인 회복 여부 점검."
   },
   {
     "id": "2027-01-14-ppi",
@@ -128,14 +164,28 @@
     "summary": "PCE 산출에 직결되는 항공료·의료·포트폴리오 관리 수수료 등 도매 물가 구성 항목 점검."
   },
   {
-    "id": "2027-01-15-earnings-kickoff",
+    "id": "2027-01-15-bac-q4",
     "date": "2027-01-15",
     "timeKst": "개장 전",
-    "title": "2026년 4분기 미국 어닝시즌 개막 (대형 은행주)",
-    "category": "sector",
+    "title": "뱅크오브아메리카 등 대형 은행주 4분기 실적 발표",
+    "category": "earnings",
+    "ticker": "BAC",
+    "confirmed": true,
     "importance": "normal",
     "isBig6": false,
-    "summary": "JP모건·씨티·웰스파고 등 대형 금융주 실적 발표로 4분기 실적 시즌 개시. 고금리 장기화 속 순이자마진(NIM)과 신용 대손충당금 추이 점검."
+    "summary": "미국 가계 예금 흐름과 상업용 부동산·신용 대손충당금 추이를 통해 실물 경기 건전성 확인."
+  },
+  {
+    "id": "2027-01-21-nflx-q4",
+    "date": "2027-01-21",
+    "timeKst": "장 마감 후",
+    "title": "넷플릭스 4분기 실적 발표 (빅테크 어닝 포문)",
+    "category": "earnings",
+    "ticker": "NFLX",
+    "confirmed": true,
+    "importance": "high",
+    "isBig6": false,
+    "summary": "대형 기술주 중 가장 먼저 성적표 공개. 연말 NFL 생중계 효과, 광고 요금제 단가(ARM), 2027년 영업이익률 가이던스 주목."
   },
   {
     "id": "2027-01-27-fomc",
@@ -146,6 +196,18 @@
     "importance": "high",
     "isBig6": true,
     "summary": "2027년 첫 통화정책 회의. 근원 PCE 3%대 중반과 견조한 고용 조합 속에서 연준의 정책금리 경로 및 대차대조표(QT) 가이던스 확인."
+  },
+  {
+    "id": "2027-01-27-bigtech-week",
+    "date": "2027-01-27",
+    "timeKst": "1월 말 (IR 확정 시 갱신)",
+    "title": "빅테크 M7 4분기 실적 주간 (MSFT · META · TSLA · AAPL)",
+    "category": "earnings",
+    "ticker": "MSFT·META·TSLA·AAPL",
+    "confirmed": false,
+    "importance": "high",
+    "isBig6": false,
+    "summary": "하이퍼스케일러 2027년 AI CAPEX 증액 여부, 클라우드 AI 매출 전환율, 테슬라 옵티머스·로보택시 양산 타임라인이 핵심 관전 포인트."
   },
   {
     "id": "2027-01-28-4q-gdp",

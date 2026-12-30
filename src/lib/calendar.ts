@@ -1,7 +1,12 @@
 import fs from "fs";
 import path from "path";
 
-export type CalendarCategory = "macro" | "policy" | "bond" | "sector";
+export type CalendarCategory =
+  | "macro"
+  | "earnings"
+  | "policy"
+  | "bond"
+  | "sector";
 
 export interface CalendarEvent {
   id: string;
@@ -11,6 +16,8 @@ export interface CalendarEvent {
   category: CalendarCategory;
   importance: "high" | "normal";
   isBig6?: boolean;
+  ticker?: string;
+  confirmed?: boolean;
   summary: string;
   result?: string;
   reportSlug?: string;

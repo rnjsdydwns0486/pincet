@@ -31,9 +31,9 @@ export default function CalendarPage() {
           주요 일정
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          미국 증시 6대 거시지표(FOMC·CPI·PPI·PCE·고용·GDP)뿐 아니라 국채 입찰,
-          수출통제·정책 분수령, 핵심 섹터 이벤트까지 시장을 움직이는 체크포인트를
-          한국 시간(KST) 기준으로 정리합니다.
+          미국 증시 6대 거시지표(FOMC·CPI·PPI·PCE·고용·GDP), 주요 기업 실적 발표,
+          국채 입찰, 수출통제·정책 분수령까지 시장을 움직이는 체크포인트를 한국
+          시간(KST) 기준으로 정리합니다.
         </p>
       </header>
 

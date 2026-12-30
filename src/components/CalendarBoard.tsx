@@ -23,6 +23,10 @@ const CATEGORY_META: Record<
     label: "거시 지표",
     badgeClass: "bg-accent-soft text-accent",
   },
+  earnings: {
+    label: "실적 발표",
+    badgeClass: "bg-violet-50 text-violet-800",
+  },
   policy: {
     label: "정책 · 규제",
     badgeClass: "bg-rose-50 text-rose-700",
@@ -32,7 +36,7 @@ const CATEGORY_META: Record<
     badgeClass: "bg-amber-50 text-amber-900",
   },
   sector: {
-    label: "섹터 · 실적",
+    label: "섹터 이벤트",
     badgeClass: "bg-emerald-50 text-emerald-800",
   },
 };
@@ -190,9 +194,10 @@ export function CalendarBoard({ events }: CalendarBoardProps) {
             [
               { key: "all", label: "전체" },
               { key: "macro", label: "거시 지표" },
+              { key: "earnings", label: "실적 발표" },
               { key: "policy", label: "정책 · 규제" },
               { key: "bond", label: "국채 · 유동성" },
-              { key: "sector", label: "섹터 · 실적" },
+              { key: "sector", label: "섹터 이벤트" },
             ] as const
           ).map((tab) => {
             const active = selectedCategory === tab.key;
@@ -298,6 +303,11 @@ export function CalendarBoard({ events }: CalendarBoardProps) {
                               >
                                 {cat.label}
                               </span>
+                              {ev.ticker && (
+                                <span className="rounded-sm border border-hairline bg-paper px-1.5 py-0.5 font-semibold text-ink">
+                                  {ev.ticker}
+                                </span>
+                              )}
                               {ev.isBig6 && (
                                 <span className="rounded-sm border border-accent/30 bg-white px-1.5 py-0.5 font-semibold text-accent">
                                   BIG 6
@@ -306,6 +316,11 @@ export function CalendarBoard({ events }: CalendarBoardProps) {
                               {ev.importance === "high" && !ev.isBig6 && (
                                 <span className="rounded-sm bg-ink px-1.5 py-0.5 font-medium text-paper">
                                   핵심
+                                </span>
+                              )}
+                              {ev.confirmed === false && (
+                                <span className="rounded-sm border border-dashed border-hairline px-1.5 py-0.5 text-muted">
+                                  일정 미확정
                                 </span>
                               )}
                             </div>
