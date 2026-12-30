@@ -115,11 +115,6 @@ function preprocessMarkdown(rawContent: string): string {
     if (line.startsWith("::lead ")) {
       line = `> **핵심 요지** — ${line.slice(7).trim()}`;
     }
-    // Fix CommonMark right-flanking bold edge case in Korean: e.g. **내용(괄호)**를 -> **내용(괄호)**\u200B를
-    line = line.replace(
-      /\*\*([^*\n]+?[)\]%.,!?'"])\*\*(?=[가-힣A-Za-z0-9])/g,
-      "**$1**\u200B"
-    );
     cleaned.push(line);
   }
   return cleaned.join("\n").trim();

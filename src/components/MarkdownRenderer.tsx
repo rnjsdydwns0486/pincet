@@ -68,13 +68,67 @@ function extractTableData(children: React.ReactNode): {
   return { headers, rows };
 }
 
+interface MdastNode {
+  type: string;
+  value?: string;
+  children?: MdastNode[];
+}
+
+// CommonMark refuses to close **...** when punctuation (e.g. ) or %) directly precedes
+// a Korean particle (e.g. **80%**를). This remark plugin converts any remaining unparsed
+// **...** spans inside text nodes into real strong AST nodes.
+function remarkKoreanBold() {
+  return (tree: MdastNode) => {
+    function walk(node: MdastNode) {
+      if (!node.children || node.type === "code" || node.type === "inlineCode") {
+        return;
+      }
+      for (let i = 0; i < node.children.length; i++) {
+        const child = node.children[i];
+        if (child.type === "text" && child.value && child.value.includes("**")) {
+          const parts: MdastNode[] = [];
+          const regex = /\*\*([^*\n]+?)\*\*/g;
+          let lastIndex = 0;
+          let match: RegExpExecArray | null;
+          while ((match = regex.exec(child.value)) !== null) {
+            if (match.index > lastIndex) {
+              parts.push({
+                type: "text",
+                value: child.value.slice(lastIndex, match.index),
+              });
+            }
+            parts.push({
+              type: "strong",
+              children: [{ type: "text", value: match[1] }],
+            });
+            lastIndex = regex.lastIndex;
+          }
+          if (parts.length > 0) {
+            if (lastIndex < child.value.length) {
+              parts.push({
+                type: "text",
+                value: child.value.slice(lastIndex),
+              });
+            }
+            node.children.splice(i, 1, ...parts);
+            i += parts.length - 1;
+          }
+        } else {
+          walk(child);
+        }
+      }
+    }
+    walk(tree);
+  };
+}
+
 function ResponsiveTable({ children }: { children: React.ReactNode }) {
   const parsed = extractTableData(children);
 
   if (!parsed) {
     return (
       <div className="my-8 overflow-x-auto rounded-sm border border-hairline bg-white">
-        <table className="w-full border-collapse text-left text-[13.5px] leading-relaxed">
+        <table className="w-full border-collapse text-left text-[13.5px] leading-relaxed [&_tbody]:divide-y [&_tbody]:divide-hairline/70 [&_thead]:border-b [&_thead]:border-hairline [&_thead]:bg-paper [&_thead]:text-xs [&_thead]:font-semibold [&_thead]:text-ink">
           {children}
         </table>
       </div>
@@ -87,7 +141,7 @@ function ResponsiveTable({ children }: { children: React.ReactNode }) {
     <div className="my-8">
       {/* Desktop: Classic multi-column financial table */}
       <div className="hidden overflow-x-auto rounded-sm border border-hairline bg-white md:block">
-        <table className="w-full border-collapse text-left text-[13.5px] leading-relaxed">
+        <table className="w-full border-collapse text-left text-[13.5px] leading-relaxed [&_tbody]:divide-y [&_tbody]:divide-hairline/70 [&_thead]:border-b [&_thead]:border-hairline [&_thead]:bg-paper [&_thead]:text-xs [&_thead]:font-semibold [&_thead]:text-ink">
           {children}
         </table>
       </div>
@@ -136,15 +190,15 @@ export function MarkdownRenderer({ content, slug }: MarkdownRendererProps) {
 
   return (
     <>
-      <article className="pincet-prose max-w-none text-[16px] leading-[1.85] text-ink/90">
+      <article className="pincet-prose max-w-[720px] text-[16px] leading-[1.85] text-ink/90">
         <ReactMarkdown
-          remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
+          remarkPlugins={[[remarkGfm, { singleTilde: false }], remarkKoreanBold]}
           rehypePlugins={[rehypeSlug]}
           components={{
             h2: ({ children, ...props }) => (
               <h2
                 {...props}
-                className="mb-4 mt-14 border-b border-hairline pb-2.5 text-xl font-bold tracking-tight text-ink sm:text-2xl"
+                className="mb-4 mt-14 scroll-mt-24 border-b border-hairline pb-2.5 text-xl font-bold tracking-tight text-ink sm:text-2xl"
               >
                 {children}
               </h2>
@@ -152,7 +206,7 @@ export function MarkdownRenderer({ content, slug }: MarkdownRendererProps) {
             h3: ({ children, ...props }) => (
               <h3
                 {...props}
-                className="mb-3 mt-10 text-lg font-bold tracking-tight text-ink sm:text-[19px]"
+                className="mb-3 mt-10 scroll-mt-24 text-lg font-bold tracking-tight text-ink sm:text-[19px]"
               >
                 {children}
               </h3>
@@ -192,16 +246,8 @@ export function MarkdownRenderer({ content, slug }: MarkdownRendererProps) {
             table: ({ children }) => (
               <ResponsiveTable>{children}</ResponsiveTable>
             ),
-            thead: ({ children }) => (
-              <thead className="border-b border-hairline bg-paper text-xs font-semibold text-ink">
-                {children}
-              </thead>
-            ),
             th: ({ children }) => (
               <th className="px-4 py-3 font-semibold text-ink">{children}</th>
-            ),
-            tbody: ({ children }) => (
-              <tbody className="divide-y divide-hairline/70">{children}</tbody>
             ),
             td: ({ children }) => (
               <td className="px-4 py-3 align-top text-ink/85 tabular-nums">
@@ -225,7 +271,7 @@ export function MarkdownRenderer({ content, slug }: MarkdownRendererProps) {
                       src={resolved}
                       alt={caption}
                       className="h-auto w-full object-contain"
-                      loading="lazy"
+                      decoding="async"
                     />
                     <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-sm bg-ink/80 px-2 py-1 text-[11px] font-medium text-paper opacity-0 transition-opacity group-hover:opacity-100">
                       <ZoomIn className="h-3 w-3" />

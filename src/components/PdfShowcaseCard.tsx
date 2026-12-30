@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FileText, Download, Eye, EyeOff, ExternalLink } from "lucide-react";
 
 interface PdfShowcaseCardProps {
@@ -16,7 +16,13 @@ export function PdfShowcaseCard({
   pdfLabel,
   defaultOpen = false,
 }: PdfShowcaseCardProps) {
-  const [showViewer, setShowViewer] = useState(defaultOpen);
+  const [showViewer, setShowViewer] = useState(false);
+
+  useEffect(() => {
+    if (defaultOpen && window.innerWidth >= 768) {
+      setShowViewer(true);
+    }
+  }, [defaultOpen]);
 
   return (
     <div className="my-8 rounded-sm border border-accent/25 bg-white shadow-sm">

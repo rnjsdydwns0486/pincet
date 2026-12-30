@@ -22,17 +22,35 @@ export function Header({ searchableReports }: HeaderProps) {
   const pathname = usePathname();
   const [deepMenuOpen, setDeepMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileDeepOpen, setMobileDeepOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const hoverOpenedAtRef = useRef<number>(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Close menus on route change
   useEffect(() => {
     setDeepMenuOpen(false);
     setMobileMenuOpen(false);
+    setMobileDeepOpen(false);
     setSearchOpen(false);
   }, [pathname]);
+
+  // Reset mobile accordion when drawer closes
+  useEffect(() => {
+    if (!mobileMenuOpen) setMobileDeepOpen(false);
+  }, [mobileMenuOpen]);
+
+  // Listen for custom open-search event (e.g. from homepage hero button)
+  useEffect(() => {
+    function handleOpenSearch() {
+      setSearchOpen(true);
+    }
+    window.addEventListener("pincet:open-search", handleOpenSearch);
+    return () =>
+      window.removeEventListener("pincet:open-search", handleOpenSearch);
+  }, []);
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -48,7 +66,7 @@ export function Header({ searchableReports }: HeaderProps) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Keyboard shortcut Cmd/Ctrl+K or '/' to open search, ESC to close
+  // Keyboard shortcut Cmd/Ctrl+K to open search, ESC to close
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -108,12 +126,24 @@ export function Header({ searchableReports }: HeaderProps) {
             <div
               ref={dropdownRef}
               className="relative"
-              onMouseEnter={() => setDeepMenuOpen(true)}
+              onMouseEnter={() => {
+                if (!deepMenuOpen) {
+                  hoverOpenedAtRef.current = Date.now();
+                  setDeepMenuOpen(true);
+                }
+              }}
               onMouseLeave={() => setDeepMenuOpen(false)}
             >
               <button
                 type="button"
-                onClick={() => setDeepMenuOpen((v) => !v)}
+                aria-expanded={deepMenuOpen}
+                onClick={() => {
+                  if (Date.now() - hoverOpenedAtRef.current < 350) {
+                    setDeepMenuOpen(true);
+                  } else {
+                    setDeepMenuOpen((v) => !v);
+                  }
+                }}
                 className={`inline-flex items-center gap-1 py-2 transition-colors ${
                   isDeepActive
                     ? "font-semibold text-accent"
@@ -220,42 +250,88 @@ export function Header({ searchableReports }: HeaderProps) {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="border-t border-hairline bg-white px-5 py-4 md:hidden">
-            <div className="space-y-3 text-sm">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
-                  심층 리서치
-                </p>
-                <div className="mt-1.5 grid grid-cols-2 gap-2">
-                  <Link
-                    href="/deep/sector"
-                    className="rounded-sm border border-hairline bg-paper px-3 py-2 text-xs font-semibold text-ink"
-                  >
-                    섹터 분석
-                  </Link>
-                  <Link
-                    href="/deep/company"
-                    className="rounded-sm border border-hairline bg-paper px-3 py-2 text-xs font-semibold text-ink"
-                  >
-                    기업 분석
-                  </Link>
-                </div>
+          <div className="border-t border-hairline bg-white px-5 py-3 md:hidden">
+            <nav className="divide-y divide-hairline/70 text-sm">
+              {/* 1. 심층 리서치 (아코디언) */}
+              <div className="py-1">
+                <button
+                  type="button"
+                  aria-expanded={mobileDeepOpen}
+                  onClick={() => setMobileDeepOpen((v) => !v)}
+                  className={`flex w-full items-center justify-between py-2.5 text-left font-semibold transition-colors ${
+                    isDeepActive ? "text-accent" : "text-ink"
+                  }`}
+                >
+                  <span>심층 리서치</span>
+                  <ChevronDown
+                    className={`h-4 w-4 text-muted transition-transform ${
+                      mobileDeepOpen ? "rotate-180 text-accent" : ""
+                    }`}
+                  />
+                </button>
+
+                {mobileDeepOpen && (
+                  <div className="mb-2 ml-1 space-y-1 border-l-2 border-hairline pl-3.5 pt-1">
+                    <Link
+                      href="/deep/sector"
+                      className={`block rounded-sm px-2.5 py-2 transition-colors hover:bg-paper ${
+                        pathname === "/deep/sector" ? "bg-accent-soft/60" : ""
+                      }`}
+                    >
+                      <p className="text-[13px] font-semibold text-ink">
+                        섹터 분석
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-muted">
+                        산업 총론 · 핵심 기술 병목 분석
+                      </p>
+                    </Link>
+                    <Link
+                      href="/deep/company"
+                      className={`block rounded-sm px-2.5 py-2 transition-colors hover:bg-paper ${
+                        pathname === "/deep/company" ? "bg-accent-soft/60" : ""
+                      }`}
+                    >
+                      <p className="text-[13px] font-semibold text-ink">
+                        기업 분석
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-muted">
+                        개별 기업 공시 · 밸류에이션 심층
+                      </p>
+                    </Link>
+                    <Link
+                      href="/deep"
+                      className="block rounded-sm px-2.5 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-paper"
+                    >
+                      심층 리서치 전체 보기 →
+                    </Link>
+                  </div>
+                )}
               </div>
-              <div className="border-t border-hairline pt-3">
+
+              {/* 2. 주간 · 이벤트 */}
+              <div className="py-1">
                 <Link
                   href="/weekly"
-                  className="block py-1.5 font-semibold text-ink"
+                  className={`block py-2.5 font-semibold transition-colors ${
+                    isWeeklyActive ? "text-accent" : "text-ink"
+                  }`}
                 >
-                  주간 · 이벤트 도서관
+                  주간 · 이벤트
                 </Link>
+              </div>
+
+              {/* 3. 시장 전망 */}
+              <div className="py-1">
                 <Link
                   href="/outlook"
-                  className="block py-1.5 font-semibold text-ink"
+                  className={`block py-2.5 font-semibold transition-colors ${
+                    isOutlookActive ? "text-accent" : "text-ink"
+                  }`}
                 >
                   시장 전망
                 </Link>
               </div>
-            </div>
+            </nav>
           </div>
         )}
       </header>

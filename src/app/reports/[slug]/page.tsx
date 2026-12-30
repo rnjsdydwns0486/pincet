@@ -119,14 +119,16 @@ export default async function ReportPage({ params }: PageProps) {
 
         {/* KPI Strip */}
         {report.kpis && report.kpis.length > 0 && (
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-7 grid grid-cols-2 gap-2.5 lg:grid-cols-5">
             {report.kpis.map((kpi, idx) => (
               <div
                 key={idx}
-                className="rounded-sm border border-hairline bg-white px-4 py-3"
+                className="rounded-sm border border-hairline bg-white px-3.5 py-2.5 sm:px-4 sm:py-3"
               >
-                <p className="text-[11px] font-medium text-muted">{kpi.label}</p>
-                <p className="mt-1 text-sm font-semibold text-ink tabular-nums">
+                <p className="text-[11px] font-medium leading-snug text-muted">
+                  {kpi.label}
+                </p>
+                <p className="mt-1 text-xs font-semibold leading-snug text-ink tabular-nums sm:text-sm">
                   {kpi.value}
                 </p>
               </div>
@@ -137,7 +139,7 @@ export default async function ReportPage({ params }: PageProps) {
 
       {/* Executive Summary Box (if present in frontmatter) */}
       {report.executiveSummary && report.executiveSummary.length > 0 && (
-        <section className="mt-8 rounded-sm border border-hairline bg-white p-6">
+        <section className="mt-8 rounded-sm border border-hairline bg-white p-5 sm:p-6">
           <p className="text-[11px] font-semibold uppercase tracking-widest text-accent">
             EXECUTIVE SUMMARY
           </p>
@@ -166,13 +168,13 @@ export default async function ReportPage({ params }: PageProps) {
       <div className="mt-10 grid gap-12 lg:grid-cols-12">
         <div className="min-w-0 lg:col-span-9">
           {report.section === "deep" && (
-            <div className="mb-8 border-b border-ink pb-5">
+            <div className="mb-6 flex items-center gap-2 border-b border-ink pb-3">
               <p className="text-xs font-semibold tracking-tight text-accent">
                 아티클 전문
               </p>
-              <h2 className="mt-1.5 text-2xl font-bold leading-snug tracking-tight text-ink sm:text-[26px]">
-                {report.title}
-              </h2>
+              <span className="text-xs text-muted">
+                · 약 {report.readingTimeMin}분 분량
+              </span>
             </div>
           )}
           <MarkdownRenderer content={report.content} slug={report.slug} />

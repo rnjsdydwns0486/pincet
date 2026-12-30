@@ -42,11 +42,13 @@ export function ReportCard({ report }: ReportCardProps) {
         </p>
 
         {report.kpis && report.kpis.length > 0 && (
-          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-hairline/80 pt-3.5">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-hairline/80 pt-3.5">
             {report.kpis.slice(0, 2).map((kpi, idx) => (
               <div key={idx} className="min-w-0">
-                <p className="truncate text-[11px] text-muted">{kpi.label}</p>
-                <p className="truncate text-xs font-semibold text-ink tabular-nums">
+                <p className="text-[11px] leading-snug text-muted">
+                  {kpi.label}
+                </p>
+                <p className="mt-0.5 text-xs font-semibold leading-snug text-ink tabular-nums">
                   {kpi.value}
                 </p>
               </div>
