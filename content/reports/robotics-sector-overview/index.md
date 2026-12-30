@@ -8,7 +8,7 @@ sector: "로보틱스 · 피지컬 AI"
 date: "2026-12-29"
 as_of: "2026-12-09"
 featured: true
-pdf_label: "[총론] 로보틱스 섹터 전반 분석 — 기관급 심층 리포트 PDF"
+pdf_label: "[총론] 로보틱스 섹터 전반 분석 — 심층 리포트 PDF"
 kpis:
   - label: "2025 산업용 로봇 설치"
     value: "603,307대 (+11% YoY)"

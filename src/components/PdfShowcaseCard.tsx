@@ -27,13 +27,13 @@ export function PdfShowcaseCard({
           </div>
           <div>
             <p className="text-xs font-semibold tracking-tight text-accent">
-              INSTITUTIONAL PDF EDITION
+              PDF REPORT EDITION
             </p>
             <h3 className="mt-0.5 text-sm font-bold text-ink sm:text-base">
               {pdfLabel || `${title} — 심층 리포트 원문 PDF`}
             </h3>
             <p className="mt-1 text-xs text-muted">
-              차트·재무 비교표·참고문헌이 기관 리포트 포맷으로 조판된 소장용 원문 파일입니다.
+              차트·재무 비교표·참고문헌이 별도 조판된 소장용 심층 리포트 원문 파일입니다.
             </p>
           </div>
         </div>

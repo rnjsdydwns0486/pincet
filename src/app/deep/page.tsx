@@ -24,7 +24,7 @@ export default function DeepAllPage() {
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
           1차 공시·공학 문헌·단위경제(TCO)로 산업의 물리적 병목과 기업의 초과 마진
-          통제점을 끝까지 파고드는 장문 아티클과 기관급 PDF 아카이브입니다.
+          통제점을 끝까지 파고드는 장문 아티클과 심층 리포트 PDF 아카이브입니다.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-2">

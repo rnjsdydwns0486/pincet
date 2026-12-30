@@ -155,7 +155,7 @@ export default function HomePage() {
               <h3 className="mt-4 text-lg font-bold text-ink">심층 리서치</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 산업 총론·핵심 기술 병목([섹터 분석])과 개별 상장사 공시·밸류에이션([기업
-                분석]) 장문 리포트와 기관급 PDF.
+                분석]) 장문 아티클과 심층 리포트 PDF.
               </p>
             </div>
             <div className="mt-6 flex items-center gap-2 border-t border-hairline pt-4">
