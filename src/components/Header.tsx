@@ -109,13 +109,13 @@ export function Header({ searchableReports }: HeaderProps) {
           {/* Brand */}
           <Link
             href="/"
-            className="group flex shrink-0 items-baseline gap-2.5 tracking-tight"
+            className="group flex shrink-0 items-baseline gap-2 tracking-tight sm:gap-2.5"
           >
             <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm bg-ink text-xs font-semibold text-paper transition-colors group-hover:bg-accent">
               P
             </span>
             <span className="text-lg font-bold text-ink">핀셋</span>
-            <span className="hidden text-[11px] tracking-wider text-muted lg:inline">
+            <span className="text-[10px] tracking-wider text-muted sm:text-[11px]">
               PINCET RESEARCH
             </span>
           </Link>
