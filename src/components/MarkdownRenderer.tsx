@@ -16,8 +16,14 @@ function resolveChartSrc(src: string | Blob | undefined, slug: string): string {
   if (src.startsWith("http://") || src.startsWith("https://") || src.startsWith("/")) {
     return src;
   }
-  const filename = src.split("/").pop() || src;
-  return `/reports/${slug}/${encodeURIComponent(filename)}`;
+  const rawFilename = src.split("/").pop() || src;
+  let decoded = rawFilename;
+  try {
+    decoded = decodeURIComponent(rawFilename);
+  } catch {
+    decoded = rawFilename;
+  }
+  return `/reports/${slug}/${encodeURIComponent(decoded)}`;
 }
 
 export function MarkdownRenderer({ content, slug }: MarkdownRendererProps) {
