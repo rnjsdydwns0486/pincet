@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight, FileText, Clock, ArrowUpRight } from "lucide-react";
 import { getAllReports } from "@/lib/reports";
 import { ReportCatalog } from "@/components/ReportCatalog";
-import { SubscribeForm } from "@/components/SubscribeForm";
 
 export default function HomePage() {
   const reports = getAllReports();
@@ -36,10 +35,10 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="#subscribe"
+              href="#principles"
               className="inline-flex items-center gap-2 rounded-sm border border-hairline bg-white px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
             >
-              <span>뉴스레터 구독</span>
+              <span>분석 관점</span>
             </Link>
           </div>
         </div>
@@ -173,11 +172,6 @@ export default function HomePage() {
             </p>
           </div>
         </div>
-      </section>
-
-      {/* Subscribe Section */}
-      <section className="pb-20">
-        <SubscribeForm />
       </section>
     </div>
   );

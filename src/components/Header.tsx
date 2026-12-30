@@ -26,15 +26,9 @@ export function Header() {
           </Link>
           <Link
             href="/#principles"
-            className="hidden transition-colors hover:text-ink sm:inline"
+            className="transition-colors hover:text-ink"
           >
             분석 관점
-          </Link>
-          <Link
-            href="/#subscribe"
-            className="rounded-sm border border-ink bg-ink px-3.5 py-1.5 text-xs font-medium text-paper transition-colors hover:bg-accent hover:border-accent"
-          >
-            구독하기
           </Link>
         </nav>
       </div>

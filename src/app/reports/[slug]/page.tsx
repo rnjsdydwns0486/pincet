@@ -6,7 +6,6 @@ import { getAllReports, getReportBySlug } from "@/lib/reports";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { PdfShowcaseCard } from "@/components/PdfShowcaseCard";
 import { TableOfContents } from "@/components/TableOfContents";
-import { SubscribeForm } from "@/components/SubscribeForm";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -150,7 +149,7 @@ export default async function ReportPage({ params }: PageProps) {
 
       {/* Related Reports */}
       {related.length > 0 && (
-        <section className="mt-20 border-t border-hairline pt-12">
+        <section className="mt-20 border-t border-hairline pb-8 pt-12">
           <p className="font-mono text-[11px] uppercase tracking-widest text-muted">
             READ NEXT
           </p>
@@ -186,11 +185,6 @@ export default async function ReportPage({ params }: PageProps) {
           </div>
         </section>
       )}
-
-      {/* Bottom Subscribe */}
-      <section className="mt-14">
-        <SubscribeForm compact />
-      </section>
     </div>
   );
 }

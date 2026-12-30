@@ -21,8 +21,8 @@ export function Footer() {
             <Link href="/#archive" className="hover:text-ink">
               리포트 아카이브
             </Link>
-            <Link href="/#subscribe" className="hover:text-ink">
-              뉴스레터 구독
+            <Link href="/#principles" className="hover:text-ink">
+              분석 관점
             </Link>
           </div>
           <p className="font-mono text-[11px]">© 2026 Pincet Research.</p>
