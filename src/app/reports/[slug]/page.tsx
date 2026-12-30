@@ -165,6 +165,16 @@ export default async function ReportPage({ params }: PageProps) {
       {/* 2-Column Body + Sticky TOC */}
       <div className="mt-10 grid gap-12 lg:grid-cols-12">
         <div className="min-w-0 lg:col-span-9">
+          {report.section === "deep" && (
+            <div className="mb-8 border-b border-ink pb-5">
+              <p className="text-xs font-semibold tracking-tight text-accent">
+                아티클 전문
+              </p>
+              <h2 className="mt-1.5 text-2xl font-bold leading-snug tracking-tight text-ink sm:text-[26px]">
+                {report.title}
+              </h2>
+            </div>
+          )}
           <MarkdownRenderer content={report.content} slug={report.slug} />
         </div>
 

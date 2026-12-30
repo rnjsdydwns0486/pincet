@@ -109,6 +109,9 @@ function preprocessMarkdown(rawContent: string): string {
       skippedFirstH1 = true;
       continue;
     }
+    if (i < 6 && /^>\s*발행일\s*:/.test(line)) {
+      continue;
+    }
     if (line.startsWith("::lead ")) {
       line = `> **핵심 요지** — ${line.slice(7).trim()}`;
     }
