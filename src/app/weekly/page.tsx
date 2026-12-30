@@ -21,8 +21,9 @@ export default function WeeklyLibraryPage() {
           주간 · 이벤트 도서관
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          매주 발행되는 미국 증시 주간 리포트와 해당 주차에 발표된 핵심 거시 이벤트
-          분석(PCE · GDP · 고용 · FOMC · 소비자신용)을 주차별 서가로 묶어 기록합니다.
+          매주 발행되는 미국 증시 주간 리포트와 시장을 움직이는 6대 핵심 거시 이벤트
+          (FOMC · CPI · PPI · PCE · NFP · GDP) 단독 분석만 선별해 주차별 서가로
+          기록합니다.
         </p>
       </div>
 
