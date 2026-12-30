@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import { getAllReports, getWeeklyLibraryGroups } from "@/lib/reports";
 import { ReportCard } from "@/components/ReportCard";
-import { SearchTriggerButton } from "@/components/SearchTriggerButton";
 
 export default function HomePage() {
   const reports = getAllReports();
@@ -48,6 +47,7 @@ export default function HomePage() {
               { href: "/deep/sector", label: "심층 리서치" },
               { href: "/weekly", label: "주간 · 이벤트" },
               { href: "/outlook", label: "시장 전망" },
+              { href: "/calendar", label: "주요 일정" },
             ].map((btn) => (
               <Link
                 key={btn.href}
@@ -58,7 +58,6 @@ export default function HomePage() {
                 <ArrowRight className="h-3.5 w-3.5 shrink-0" />
               </Link>
             ))}
-            <SearchTriggerButton className="inline-flex items-center justify-between gap-1.5 rounded-sm border border-ink/20 bg-white px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper sm:justify-center" />
           </div>
         </div>
 
