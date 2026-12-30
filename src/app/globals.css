@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf9f6;
+    color: #141413;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-feature-settings: "tnum" on, "lnum" on;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle editorial prose styling */
+.pincet-prose h2 {
+  scroll-margin-top: 5.5rem;
+}
+
+.pincet-prose h3 {
+  scroll-margin-top: 5.5rem;
+}
+
+.pincet-prose table {
+  font-variant-numeric: tabular-nums;
+}
