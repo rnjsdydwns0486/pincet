@@ -7,14 +7,16 @@ interface PdfShowcaseCardProps {
   pdfPath: string;
   title: string;
   pdfLabel?: string;
+  defaultOpen?: boolean;
 }
 
 export function PdfShowcaseCard({
   pdfPath,
   title,
   pdfLabel,
+  defaultOpen = false,
 }: PdfShowcaseCardProps) {
-  const [showViewer, setShowViewer] = useState(false);
+  const [showViewer, setShowViewer] = useState(defaultOpen);
 
   return (
     <div className="my-8 rounded-sm border border-accent/25 bg-white shadow-sm">

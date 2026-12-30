@@ -158,6 +158,7 @@ export default async function ReportPage({ params }: PageProps) {
           pdfPath={report.pdfPath}
           title={report.title}
           pdfLabel={report.pdfLabel}
+          defaultOpen={report.section === "weekly"}
         />
       )}
 
