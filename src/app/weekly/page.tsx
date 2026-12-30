@@ -131,7 +131,13 @@ export default function WeeklyLibraryPage() {
                         className="group block rounded-sm border border-hairline bg-white p-4 transition-colors hover:border-accent/50"
                       >
                         <div className="flex items-center justify-between text-[11px]">
-                          <span className="rounded-sm bg-accent-soft px-2 py-0.5 font-semibold text-accent">
+                          <span
+                            className={`rounded-sm px-2 py-0.5 font-semibold ${
+                              event.track === "돌발 이슈"
+                                ? "bg-rose-50 text-rose-800"
+                                : "bg-accent-soft text-accent"
+                            }`}
+                          >
                             [{event.track}]
                           </span>
                           <span className="text-muted tabular-nums">
