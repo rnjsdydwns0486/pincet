@@ -1,8 +1,11 @@
 ---
 title: "26년 11월 4주차 미국 증시 전망: AI 실수요 폭발 vs 자본비용 재평가"
 subtitle: "DELL AI 백로그 $1,323억이 입증한 실수요와 기술주 IG 스프레드 157bp(+65bp 역전)가 보내는 신용 경보의 정면 충돌. 미 10년물 5.05% 및 하이일드 400bp 무효화 트리거와 12/4 고용 What-If 매트릭스."
-section: "macro"
-track: "주간 전략"
+section: "weekly"
+weekly_type: "weekly"
+week_group: "2026년 11월 4주차"
+week_order: "2026-11-W4"
+track: "주간 리포트"
 sector: "미국 증시 · 거시 신용"
 date: "2026-11-28"
 as_of: "2026-11-28"

@@ -17,12 +17,18 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col items-start gap-2 text-xs text-muted sm:items-end">
-          <div className="flex items-center gap-4">
-            <Link href="/#archive" className="hover:text-ink">
-              리포트 아카이브
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/deep/sector" className="hover:text-ink">
+              섹터 분석
             </Link>
-            <Link href="/#principles" className="hover:text-ink">
-              분석 관점
+            <Link href="/deep/company" className="hover:text-ink">
+              기업 분석
+            </Link>
+            <Link href="/weekly" className="hover:text-ink">
+              주간 · 이벤트
+            </Link>
+            <Link href="/outlook" className="hover:text-ink">
+              시장 전망
             </Link>
           </div>
           <p className="font-mono text-[11px]">© 2026 Pincet Research.</p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { getSearchableReports } from "@/lib/reports";
 
 export const metadata: Metadata = {
   title: {
@@ -12,8 +13,7 @@ export const metadata: Metadata = {
     "시연의 환상을 걷어내고 1차 공시·물리적 제약·단위경제로 미국 주식과 딥테크 산업의 초과 마진 통제점을 검증하는 독립 리서치 아카이브.",
   openGraph: {
     title: "핀셋(Pincet) · 병목과 숫자를 집어 읽다",
-    description:
-      "미국 주식·딥테크 심층 리서치 & 거시 전략 아카이브",
+    description: "미국 주식·딥테크 심층 리서치 & 주간·전망 아카이브",
     type: "website",
     locale: "ko_KR",
   },
@@ -24,6 +24,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const searchableReports = getSearchableReports();
+
   return (
     <html lang="ko">
       <head>
@@ -33,10 +35,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
-        <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
           href="https://fonts.gstatic.com"
@@ -47,8 +46,8 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-paper text-ink font-sans flex flex-col">
-        <Header />
+      <body className="flex min-h-screen flex-col bg-paper font-sans text-ink">
+        <Header searchableReports={searchableReports} />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

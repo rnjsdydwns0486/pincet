@@ -42,15 +42,33 @@ export default async function ReportPage({ params }: PageProps) {
     .filter((r) => r.slug !== report.slug)
     .slice(0, 2);
 
+  const backHref =
+    report.section === "weekly"
+      ? "/weekly"
+      : report.section === "outlook"
+        ? "/outlook"
+        : report.deepType === "company"
+          ? "/deep/company"
+          : "/deep/sector";
+
+  const backLabel =
+    report.section === "weekly"
+      ? "주간 · 이벤트 도서관"
+      : report.section === "outlook"
+        ? "시장 전망 아카이브"
+        : report.deepType === "company"
+          ? "심층 리서치 · 기업 분석"
+          : "심층 리서치 · 섹터 분석";
+
   return (
     <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
       {/* Back link */}
       <Link
-        href="/#archive"
+        href={backHref}
         className="inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-ink"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        <span>전체 리포트 아카이브</span>
+        <span>{backLabel}</span>
       </Link>
 
       {/* Report Header */}
@@ -60,12 +78,19 @@ export default async function ReportPage({ params }: PageProps) {
             className={`rounded-sm px-2.5 py-0.5 font-semibold ${
               report.section === "deep"
                 ? "bg-accent-soft text-accent"
-                : "bg-stone-100 text-stone-700"
+                : report.section === "outlook"
+                  ? "bg-amber-50 text-amber-900"
+                  : "bg-stone-100 text-stone-700"
             }`}
           >
             [{report.track}]
           </span>
           <span className="font-medium text-muted">{report.sector}</span>
+          {report.weekGroup && (
+            <span className="rounded-sm border border-hairline bg-white px-2 py-0.5 font-mono text-[11px] text-ink">
+              {report.weekGroup}
+            </span>
+          )}
           <span className="text-hairline">|</span>
           <span className="inline-flex items-center gap-1 font-mono text-muted tabular-nums">
             <Calendar className="h-3.5 w-3.5" />

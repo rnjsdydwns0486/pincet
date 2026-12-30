@@ -29,7 +29,7 @@ export function MarkdownRenderer({ content, slug }: MarkdownRendererProps) {
     <>
       <article className="pincet-prose max-w-none text-[16px] leading-[1.85] text-ink/90">
         <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
+          remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
           rehypePlugins={[rehypeSlug]}
           components={{
             h2: ({ children, ...props }) => (
