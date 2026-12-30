@@ -133,7 +133,7 @@ export default function WeeklyLibraryPage() {
                         <div className="flex items-center justify-between text-[11px]">
                           <span
                             className={`rounded-sm px-2 py-0.5 font-semibold ${
-                              event.track === "돌발 이슈"
+                              event.track === "이슈 브리핑"
                                 ? "bg-rose-50 text-rose-800"
                                 : "bg-accent-soft text-accent"
                             }`}
