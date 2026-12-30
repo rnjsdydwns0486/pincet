@@ -26,7 +26,7 @@ export default function HomePage() {
       {/* Editorial Hero */}
       <section className="grid gap-10 border-b border-hairline py-14 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-12">
         <div className="lg:col-span-7">
-          <p className="font-mono text-xs font-medium uppercase tracking-widest text-accent">
+          <p className="text-xs font-medium uppercase tracking-widest text-accent">
             US EQUITY &amp; DEEP TECH RESEARCH
           </p>
           <h1 className="mt-4 text-4xl font-bold leading-[1.18] tracking-tight text-ink sm:text-5xl">
@@ -62,10 +62,10 @@ export default function HomePage() {
           <div className="lg:col-span-5">
             <div className="rounded-sm border border-hairline bg-white p-6 shadow-[0_10px_30px_rgba(20,20,19,0.04)]">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-mono font-semibold uppercase tracking-wider text-accent">
+                <span className="font-semibold uppercase tracking-wider text-accent">
                   LATEST ISSUE
                 </span>
-                <span className="font-mono text-muted tabular-nums">
+                <span className="text-muted tabular-nums">
                   {featured.date}
                 </span>
               </div>
@@ -94,7 +94,7 @@ export default function HomePage() {
                   {featured.kpis.slice(0, 2).map((kpi, i) => (
                     <div key={i}>
                       <p className="text-[11px] text-muted">{kpi.label}</p>
-                      <p className="mt-0.5 font-mono text-xs font-semibold text-ink tabular-nums">
+                      <p className="mt-0.5 text-xs font-semibold text-ink tabular-nums">
                         {kpi.value}
                       </p>
                     </div>
@@ -136,7 +136,7 @@ export default function HomePage() {
 
       {/* 3 Main Archive Channels */}
       <section className="border-b border-hairline py-14 sm:py-16">
-        <p className="font-mono text-[11px] uppercase tracking-widest text-muted">
+        <p className="text-[11px] uppercase tracking-widest text-muted">
           SECTIONS
         </p>
         <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-ink">
@@ -148,7 +148,7 @@ export default function HomePage() {
             <div>
               <div className="flex items-center justify-between">
                 <Layers className="h-5 w-5 text-accent" />
-                <span className="font-mono text-xs text-muted">
+                <span className="text-xs text-muted">
                   {deepCount}편 발행
                 </span>
               </div>
@@ -181,7 +181,7 @@ export default function HomePage() {
             <div>
               <div className="flex items-center justify-between">
                 <Calendar className="h-5 w-5 text-accent" />
-                <span className="font-mono text-xs text-muted">
+                <span className="text-xs text-muted">
                   {weeklyGroups.length}개 주차 · {weeklyTotal}편
                 </span>
               </div>
@@ -206,7 +206,7 @@ export default function HomePage() {
             <div>
               <div className="flex items-center justify-between">
                 <Compass className="h-5 w-5 text-accent" />
-                <span className="font-mono text-xs text-muted">
+                <span className="text-xs text-muted">
                   {outlookCount > 0 ? `${outlookCount}편 발행` : "2027 전망 집필 중"}
                 </span>
               </div>
@@ -230,7 +230,7 @@ export default function HomePage() {
       <section className="border-b border-hairline py-14 sm:py-16">
         <div className="flex items-end justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-muted">
+            <p className="text-[11px] uppercase tracking-widest text-muted">
               RECENTLY PUBLISHED
             </p>
             <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-ink">
@@ -255,7 +255,7 @@ export default function HomePage() {
 
       {/* 3 Editorial Principles */}
       <section id="principles" className="py-16 sm:py-20">
-        <p className="font-mono text-[11px] uppercase tracking-widest text-muted">
+        <p className="text-[11px] uppercase tracking-widest text-muted">
           METHODOLOGY
         </p>
         <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
@@ -264,7 +264,7 @@ export default function HomePage() {
 
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           <div className="border-t border-ink pt-5">
-            <p className="font-mono text-xs text-accent">01</p>
+            <p className="text-xs text-accent">01</p>
             <h3 className="mt-2 text-base font-bold text-ink">
               통념이 아니라 물리적 병목부터
             </h3>
@@ -276,7 +276,7 @@ export default function HomePage() {
           </div>
 
           <div className="border-t border-ink pt-5">
-            <p className="font-mono text-xs text-accent">02</p>
+            <p className="text-xs text-accent">02</p>
             <h3 className="mt-2 text-base font-bold text-ink">
               초과 마진이 귀속되는 통제점
             </h3>
@@ -288,7 +288,7 @@ export default function HomePage() {
           </div>
 
           <div className="border-t border-ink pt-5">
-            <p className="font-mono text-xs text-accent">03</p>
+            <p className="text-xs text-accent">03</p>
             <h3 className="mt-2 text-base font-bold text-ink">
               틀릴 수 있는 조건까지 숫자로
             </h3>

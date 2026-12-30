@@ -28,7 +28,7 @@ export function ReportCard({ report }: ReportCardProps) {
             </span>
             <span className="text-xs text-muted">{report.sector}</span>
           </div>
-          <span className="font-mono text-[11px] text-muted tabular-nums">
+          <span className="text-[11px] text-muted tabular-nums">
             {report.date}
           </span>
         </div>
@@ -46,7 +46,7 @@ export function ReportCard({ report }: ReportCardProps) {
             {report.kpis.slice(0, 2).map((kpi, idx) => (
               <div key={idx} className="min-w-0">
                 <p className="truncate text-[11px] text-muted">{kpi.label}</p>
-                <p className="truncate font-mono text-xs font-semibold text-ink tabular-nums">
+                <p className="truncate text-xs font-semibold text-ink tabular-nums">
                   {kpi.value}
                 </p>
               </div>

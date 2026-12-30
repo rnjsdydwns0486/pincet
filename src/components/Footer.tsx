@@ -7,7 +7,7 @@ export function Footer() {
         <div>
           <div className="flex items-baseline gap-2">
             <span className="text-base font-bold text-ink">핀셋</span>
-            <span className="font-mono text-xs text-muted">PINCET</span>
+            <span className="text-xs text-muted">PINCET</span>
           </div>
           <p className="mt-2 max-w-md text-xs leading-relaxed text-muted">
             미국 주식과 딥테크 산업의 물리적 병목, 단위경제, 거시 신용 사이클을 1차
@@ -31,7 +31,7 @@ export function Footer() {
               시장 전망
             </Link>
           </div>
-          <p className="font-mono text-[11px]">© 2026 Pincet Research.</p>
+          <p className="text-[11px]">© 2026 Pincet Research.</p>
         </div>
       </div>
     </footer>

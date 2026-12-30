@@ -14,7 +14,7 @@ export default function WeeklyLibraryPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
       <div className="border-b border-hairline pb-8">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-accent">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-accent">
           WEEKLY &amp; EVENT LIBRARY
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -40,7 +40,7 @@ export default function WeeklyLibraryPage() {
                   {group.weekGroup}
                 </h2>
               </div>
-              <div className="flex items-center gap-2 font-mono text-[11px] text-muted">
+              <div className="flex items-center gap-2 text-[11px] text-muted">
                 <span>주간 리포트 {group.weeklyReports.length}</span>
                 <span>·</span>
                 <span>이벤트 분석 {group.eventReports.length}</span>
@@ -51,7 +51,7 @@ export default function WeeklyLibraryPage() {
             <div className="grid divide-y divide-hairline lg:grid-cols-12 lg:divide-x lg:divide-y-0">
               {/* Primary Weekly Report column */}
               <div className="p-6 lg:col-span-7">
-                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink">
+                <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-tight text-ink">
                   <BookOpen className="h-3.5 w-3.5 text-accent" />
                   주간 미국 증시 리포트
                 </p>
@@ -68,7 +68,7 @@ export default function WeeklyLibraryPage() {
                           <span className="rounded-sm bg-ink px-2 py-0.5 text-[11px] font-semibold text-paper">
                             [{report.track}]
                           </span>
-                          <span className="font-mono text-[11px] text-muted tabular-nums">
+                          <span className="text-[11px] text-muted tabular-nums">
                             {report.date}
                           </span>
                         </div>
@@ -86,7 +86,7 @@ export default function WeeklyLibraryPage() {
                                 <p className="text-[11px] text-muted">
                                   {kpi.label}
                                 </p>
-                                <p className="font-mono text-xs font-semibold text-ink tabular-nums">
+                                <p className="text-xs font-semibold text-ink tabular-nums">
                                   {kpi.value}
                                 </p>
                               </div>
@@ -116,7 +116,7 @@ export default function WeeklyLibraryPage() {
 
               {/* Event Flash Reports column */}
               <div className="bg-paper/25 p-6 lg:col-span-5">
-                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+                <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-tight text-accent">
                   <Zap className="h-3.5 w-3.5" />
                   이 주의 이벤트 분석 ({group.eventReports.length})
                 </p>
@@ -133,7 +133,7 @@ export default function WeeklyLibraryPage() {
                           <span className="rounded-sm bg-accent-soft px-2 py-0.5 font-semibold text-accent">
                             [{event.track}]
                           </span>
-                          <span className="font-mono text-muted tabular-nums">
+                          <span className="text-muted tabular-nums">
                             {event.date}
                           </span>
                         </div>

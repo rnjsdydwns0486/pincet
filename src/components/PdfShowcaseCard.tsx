@@ -26,7 +26,7 @@ export function PdfShowcaseCard({
             <FileText className="h-5 w-5" />
           </div>
           <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+            <p className="text-xs font-semibold tracking-tight text-accent">
               INSTITUTIONAL PDF EDITION
             </p>
             <h3 className="mt-0.5 text-sm font-bold text-ink sm:text-base">

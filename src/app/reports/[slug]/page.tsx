@@ -87,21 +87,21 @@ export default async function ReportPage({ params }: PageProps) {
           </span>
           <span className="font-medium text-muted">{report.sector}</span>
           {report.weekGroup && (
-            <span className="rounded-sm border border-hairline bg-white px-2 py-0.5 font-mono text-[11px] text-ink">
+            <span className="rounded-sm border border-hairline bg-white px-2 py-0.5 text-[11px] text-ink">
               {report.weekGroup}
             </span>
           )}
           <span className="text-hairline">|</span>
-          <span className="inline-flex items-center gap-1 font-mono text-muted tabular-nums">
+          <span className="inline-flex items-center gap-1 text-muted tabular-nums">
             <Calendar className="h-3.5 w-3.5" />
             발행 {report.date}
           </span>
           {report.asOf && (
-            <span className="font-mono text-muted tabular-nums">
+            <span className="text-muted tabular-nums">
               · 데이터 기준 {report.asOf}
             </span>
           )}
-          <span className="inline-flex items-center gap-1 font-mono text-muted tabular-nums">
+          <span className="inline-flex items-center gap-1 text-muted tabular-nums">
             <Clock className="h-3.5 w-3.5" />
             약 {report.readingTimeMin}분 ({(report.charCount / 10000).toFixed(1)}만 자)
           </span>
@@ -126,7 +126,7 @@ export default async function ReportPage({ params }: PageProps) {
                 className="rounded-sm border border-hairline bg-white px-4 py-3"
               >
                 <p className="text-[11px] font-medium text-muted">{kpi.label}</p>
-                <p className="mt-1 font-mono text-sm font-semibold text-ink tabular-nums">
+                <p className="mt-1 text-sm font-semibold text-ink tabular-nums">
                   {kpi.value}
                 </p>
               </div>
@@ -138,7 +138,7 @@ export default async function ReportPage({ params }: PageProps) {
       {/* Executive Summary Box (if present in frontmatter) */}
       {report.executiveSummary && report.executiveSummary.length > 0 && (
         <section className="mt-8 rounded-sm border border-hairline bg-white p-6">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-accent">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-accent">
             EXECUTIVE SUMMARY
           </p>
           <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-ink/90">
@@ -176,7 +176,7 @@ export default async function ReportPage({ params }: PageProps) {
       {/* Related Reports */}
       {related.length > 0 && (
         <section className="mt-20 border-t border-hairline pb-8 pt-12">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-muted">
+          <p className="text-[11px] uppercase tracking-widest text-muted">
             READ NEXT
           </p>
           <h2 className="mt-1.5 text-xl font-bold text-ink">다른 리포트 보기</h2>
@@ -192,7 +192,7 @@ export default async function ReportPage({ params }: PageProps) {
                   <span className="font-semibold text-accent">
                     [{item.track}] {item.sector}
                   </span>
-                  <span className="font-mono text-muted">{item.date}</span>
+                  <span className="text-muted">{item.date}</span>
                 </div>
                 <h3 className="mt-2.5 text-base font-bold text-ink group-hover:text-accent">
                   {item.title}

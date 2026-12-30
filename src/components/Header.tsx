@@ -97,7 +97,7 @@ export function Header({ searchableReports }: HeaderProps) {
               P
             </span>
             <span className="text-lg font-bold text-ink">핀셋</span>
-            <span className="hidden font-mono text-[11px] tracking-wider text-muted lg:inline">
+            <span className="hidden text-[11px] tracking-wider text-muted lg:inline">
               PINCET RESEARCH
             </span>
           </Link>
@@ -223,7 +223,7 @@ export function Header({ searchableReports }: HeaderProps) {
           <div className="border-t border-hairline bg-white px-5 py-4 md:hidden">
             <div className="space-y-3 text-sm">
               <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
                   심층 리서치
                 </p>
                 <div className="mt-1.5 grid grid-cols-2 gap-2">
@@ -300,7 +300,7 @@ export function Header({ searchableReports }: HeaderProps) {
             </div>
 
             <div className="max-h-[60vh] overflow-y-auto p-3">
-              <p className="px-2 pb-2 font-mono text-[11px] text-muted">
+              <p className="px-2 pb-2 text-[11px] text-muted">
                 {query.trim()
                   ? `검색 결과 ${searchResults.length}건`
                   : `최근 리포트 (${searchableReports.length}건)`}
@@ -326,7 +326,7 @@ export function Header({ searchableReports }: HeaderProps) {
                             </span>
                             <span className="text-muted">{item.sector}</span>
                             {item.weekGroup && (
-                              <span className="font-mono text-muted">
+                              <span className="text-muted">
                                 · {item.weekGroup}
                               </span>
                             )}
@@ -340,7 +340,7 @@ export function Header({ searchableReports }: HeaderProps) {
                         </div>
 
                         <div className="flex shrink-0 flex-col items-end gap-1 text-[11px] text-muted">
-                          <span className="font-mono tabular-nums">
+                          <span className="tabular-nums">
                             {item.date}
                           </span>
                           <div className="flex items-center gap-2">

@@ -16,7 +16,7 @@ export default function DeepAllPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
       <div className="border-b border-hairline pb-8">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-accent">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-accent">
           DEEP RESEARCH
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">

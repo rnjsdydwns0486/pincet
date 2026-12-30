@@ -15,7 +15,7 @@ export default function MarketOutlookPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
       <div className="border-b border-hairline pb-8">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-accent">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-accent">
           MARKET OUTLOOK
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -38,7 +38,7 @@ export default function MarketOutlookPage() {
           <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-sm bg-accent-soft text-accent">
             <Compass className="h-5 w-5" />
           </div>
-          <p className="mt-4 font-mono text-xs uppercase tracking-widest text-accent">
+          <p className="mt-4 text-xs uppercase tracking-widest text-accent">
             UPCOMING OUTLOOK
           </p>
           <h2 className="mt-2 text-xl font-bold text-ink">

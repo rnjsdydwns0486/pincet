@@ -17,7 +17,7 @@ export default function DeepCompanyPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
       <div className="border-b border-hairline pb-8">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-accent">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-accent">
           DEEP RESEARCH · COMPANY
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -58,7 +58,7 @@ export default function DeepCompanyPage() {
         </div>
       ) : (
         <div className="mt-10 rounded-sm border border-hairline bg-white p-10 text-center sm:p-14">
-          <p className="font-mono text-xs uppercase tracking-widest text-accent">
+          <p className="text-xs uppercase tracking-widest text-accent">
             IN PREPARATION
           </p>
           <h2 className="mt-2 text-xl font-bold text-ink">

@@ -65,7 +65,7 @@ export function TableOfContents({ headings, pdfPath }: TableOfContentsProps) {
 
       <aside className="hidden lg:block">
         <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-muted">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-muted">
             CONTENTS
           </p>
           <nav className="mt-3 space-y-1.5 border-l border-hairline pl-3.5">
