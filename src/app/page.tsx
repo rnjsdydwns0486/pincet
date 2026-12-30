@@ -40,20 +40,21 @@ export default function HomePage() {
             찾습니다.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              href="/deep/sector"
-              className="inline-flex items-center gap-2 rounded-sm bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent"
-            >
-              <span>심층 리서치 보기</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/weekly"
-              className="inline-flex items-center gap-2 rounded-sm border border-hairline bg-white px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
-            >
-              <span>주간 · 이벤트 도서관</span>
-            </Link>
+          <div className="mt-8 flex flex-wrap items-center gap-2.5">
+            {[
+              { href: "/deep/sector", label: "심층 리서치" },
+              { href: "/weekly", label: "주간 · 이벤트" },
+              { href: "/outlook", label: "시장 전망" },
+            ].map((btn) => (
+              <Link
+                key={btn.href}
+                href={btn.href}
+                className="inline-flex items-center gap-1.5 rounded-sm border border-ink/20 bg-white px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+              >
+                <span>{btn.label}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            ))}
           </div>
         </div>
 
