@@ -5,7 +5,8 @@ import { getWeeklyLibraryGroups } from "@/lib/reports";
 
 export const metadata: Metadata = {
   title: "주간 · 이벤트 도서관",
-  description: "주차별 미국 증시 주간 리포트와 주요 거시 이벤트(PCE·GDP·FOMC) 분석을 한눈에 모아보는 아카이브",
+  description:
+    "주차별 미국 증시 주간 리포트와 12대 핵심 거시 지표(FOMC·의사록·CPI·PPI·PCE·NFP·JOLTs·GDP·소매판매·ISM PMI·CB 소비자신뢰지수) 분석 아카이브",
 };
 
 export default function WeeklyLibraryPage() {
@@ -20,10 +21,10 @@ export default function WeeklyLibraryPage() {
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
           주간 · 이벤트 도서관
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          매주 발행되는 미국 증시 주간 리포트와 6대 핵심 거시 이벤트(FOMC · CPI ·
-          PPI · PCE · NFP · GDP), 그리고 시장을 흔드는 주요 지정학·정책 이슈 브리핑을
-          주차별 서가로 묶어 기록합니다.
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+          매주 발행되는 미국 증시 주간 리포트와 12대 핵심 거시 지표(FOMC 금리 결정·의사록,
+          CPI·PPI·PCE, NFP·JOLTs, GDP·소매판매·ISM 제조업/서비스업 PMI·CB 소비자신뢰지수),
+          그리고 시장을 흔드는 주요 지정학·정책 이슈 브리핑을 주차별 서가로 묶어 기록합니다.
         </p>
       </div>
 

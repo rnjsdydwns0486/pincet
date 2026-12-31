@@ -193,8 +193,8 @@ export default function HomePage() {
                 주간 · 이벤트 도서관
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                매주 발행되는 미국 증시 주간 리포트와 해당 주의 PCE·GDP·고용·FOMC
-                이벤트 분석을 주차별 서가로 묶어 정리합니다.
+                매주 발행되는 미국 증시 주간 리포트와 12대 핵심 거시 지표(FOMC·물가·고용·경기)
+                및 주요 이슈 브리핑을 주차별 서가로 묶어 정리합니다.
               </p>
             </div>
             <div className="mt-6 flex items-center justify-between border-t border-hairline pt-4 text-xs font-semibold text-ink">
