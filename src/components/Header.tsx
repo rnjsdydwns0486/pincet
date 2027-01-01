@@ -214,7 +214,7 @@ export function Header() {
                         pathname === "/deep/macro" ? "bg-accent-soft/60" : ""
                       }`}
                     >
-                      <p className="text-xs font-semibold text-ink">거시 분석</p>
+                      <p className="text-xs font-semibold text-ink">거시</p>
                       <p className="mt-0.5 text-[11px] text-muted">
                         미국 증시 · 금리 · 자본 사이클 전략
                       </p>
@@ -357,7 +357,7 @@ export function Header() {
                       }`}
                     >
                       <p className="text-[13px] font-semibold text-ink">
-                        거시 분석
+                        거시
                       </p>
                       <p className="mt-0.5 text-[11px] text-muted">
                         미국 증시 · 금리 · 자본 사이클 전략

@@ -4,11 +4,11 @@ import { getAllReports } from "@/lib/reports";
 import { ReportCard } from "@/components/ReportCard";
 
 export const metadata: Metadata = {
-  title: "거시 분석 · 심층 리서치",
+  title: "거시 · 심층 리서치",
   description:
     "미국 증시 연간 전략, 금리·실질금리·ERP 밸류에이션, 자본 사이클 거시 심층 분석 아카이브.",
   openGraph: {
-    title: "거시 분석 · 심층 리서치 · 핀셋(Pincet)",
+    title: "거시 · 심층 리서치 · 핀셋(Pincet)",
     description:
       "거시 유동성, 금리, 밸류에이션 감도, 섹터 로테이션 전략을 데이터로 검증하는 거시 심층 아카이브입니다.",
   },
@@ -27,7 +27,7 @@ export default function DeepMacroPage() {
           DEEP RESEARCH · MACRO
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          거시 분석
+          거시
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
           미국 증시 연간 투자 전략, 금리·ERP 밸류에이션 감도, AI 설비투자 및 자본
@@ -57,7 +57,7 @@ export default function DeepMacroPage() {
             href="/deep/macro"
             className="rounded-sm bg-ink px-3.5 py-2 text-xs font-semibold text-paper"
           >
-            거시 분석 ({reports.length})
+            거시 ({reports.length})
           </Link>
         </div>
       </div>

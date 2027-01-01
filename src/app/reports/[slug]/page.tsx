@@ -65,7 +65,7 @@ export default async function ReportPage({ params }: PageProps) {
       : report.deepType === "company"
         ? "심층 리서치 · 기업 분석"
         : report.deepType === "macro"
-          ? "심층 리서치 · 거시 분석"
+          ? "심층 리서치 · 거시"
           : "심층 리서치 · 섹터 분석";
 
   return (

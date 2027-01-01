@@ -60,7 +60,7 @@ export default function HomePage() {
             {[
               { href: "/deep", label: "심층 리서치" },
               { href: "/weekly", label: "정기 리포트" },
-              { href: "/deep/macro", label: "거시 분석" },
+              { href: "/deep/macro", label: "거시" },
               { href: "/calendar", label: "주요 일정" },
             ].map((btn) => (
               <Link

@@ -26,7 +26,7 @@ export function Footer() {
               기업 분석
             </Link>
             <Link href="/deep/macro" className="hover:text-ink">
-              거시 분석
+              거시
             </Link>
             <Link href="/weekly" className="hover:text-ink">
               정기 리포트
