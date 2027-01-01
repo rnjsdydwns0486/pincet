@@ -56,17 +56,16 @@ export default function HomePage() {
             찾습니다.
           </p>
 
-          <div className="mt-8 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
+          <div className="mt-8 flex flex-wrap items-center gap-2.5">
             {[
               { href: "/deep", label: "심층 리서치" },
               { href: "/weekly", label: "정기 리포트" },
-              { href: "/deep/macro", label: "거시" },
               { href: "/calendar", label: "주요 일정" },
             ].map((btn) => (
               <Link
                 key={btn.href}
                 href={btn.href}
-                className="inline-flex items-center justify-between gap-1.5 rounded-sm border border-ink/20 bg-white px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper sm:justify-center"
+                className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-ink/20 bg-white px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
               >
                 <span>{btn.label}</span>
                 <ArrowRight className="h-3.5 w-3.5 shrink-0" />
