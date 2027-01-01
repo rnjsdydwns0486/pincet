@@ -24,7 +24,7 @@ export function ReportCard({ report }: ReportCardProps) {
                     : "bg-stone-100 text-stone-700"
               }`}
             >
-              {report.track === "이벤트 분석" ? "이벤트" : `[${report.track}]`}
+              [{report.track}]
             </span>
             <span className="text-xs text-muted">{report.sector}</span>
           </div>

@@ -209,7 +209,7 @@ function buildReportMeta(
   const defaultTrack =
     section === "weekly"
       ? weeklyType === "event"
-        ? "이벤트 분석"
+        ? "이벤트"
         : weeklyType === "monthly"
           ? "월간 리포트"
           : "주간 리포트"
@@ -358,6 +358,7 @@ export function getMonthlyReports(): ReportMeta[] {
 export function getWeeklyLibraryGroups(): {
   weekOrder: string;
   weekGroup: string;
+  latestDate: string;
   weeklyReports: ReportMeta[];
   eventReports: ReportMeta[];
 }[] {
@@ -369,6 +370,7 @@ export function getWeeklyLibraryGroups(): {
     {
       weekOrder: string;
       weekGroup: string;
+      latestDate: string;
       weeklyReports: ReportMeta[];
       eventReports: ReportMeta[];
     }
@@ -381,11 +383,15 @@ export function getWeeklyLibraryGroups(): {
       map.set(order, {
         weekOrder: order,
         weekGroup: label,
+        latestDate: r.date,
         weeklyReports: [],
         eventReports: [],
       });
     }
     const entry = map.get(order)!;
+    if (r.date > entry.latestDate) {
+      entry.latestDate = r.date;
+    }
     if (r.weeklyType === "event") {
       entry.eventReports.push(r);
     } else {
