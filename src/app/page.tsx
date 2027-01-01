@@ -207,7 +207,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-sm border border-hairline bg-white p-6">
+          <Link
+            href="/weekly"
+            className="group flex flex-col justify-between rounded-sm border border-hairline bg-white p-6 transition-colors hover:border-ink/40"
+          >
             <div>
               <div className="flex items-center justify-between">
                 <Calendar className="h-5 w-5 text-accent" />
@@ -215,33 +218,19 @@ export default function HomePage() {
                   {weeklyGroups.length}개 주차 · {periodicTotal}편
                 </span>
               </div>
-              <h3 className="mt-4 text-lg font-bold text-ink">정기 리포트</h3>
+              <h3 className="mt-4 text-lg font-bold text-ink group-hover:text-accent">
+                정기 리포트
+              </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 월간 종합 리포트, 매주 발행되는 주간 리포트, 12대 핵심 거시
-                지표(FOMC·물가·고용·경기) 이벤트 분석을 3개 탭으로 정리합니다.
+                지표(FOMC·물가·고용·경기) 이벤트 분석을 한곳에서 정리합니다.
               </p>
             </div>
-            <div className="mt-6 grid grid-cols-3 gap-1.5 border-t border-hairline pt-4">
-              <Link
-                href="/weekly?tab=monthly"
-                className="rounded-sm bg-paper px-2 py-2 text-center text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
-              >
-                월간
-              </Link>
-              <Link
-                href="/weekly?tab=weekly"
-                className="rounded-sm bg-paper px-2 py-2 text-center text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
-              >
-                주간
-              </Link>
-              <Link
-                href="/weekly?tab=event"
-                className="rounded-sm bg-paper px-2 py-2 text-center text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
-              >
-                이벤트
-              </Link>
+            <div className="mt-6 flex items-center justify-between border-t border-hairline pt-4 text-xs font-semibold text-ink">
+              <span>정기 리포트 보기</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </div>
-          </div>
+          </Link>
 
           <Link
             href="/calendar"

@@ -53,7 +53,7 @@ export function Footer() {
               <span>이메일 문의</span>
             </a>
           </div>
-          <p className="text-[11px]">© 2026 Pincet Research.</p>
+          <p className="text-[11px]">© 2027 Pincet Research.</p>
         </div>
       </div>
     </footer>

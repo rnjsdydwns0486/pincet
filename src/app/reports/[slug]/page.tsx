@@ -44,11 +44,7 @@ export default async function ReportPage({ params }: PageProps) {
 
   const backHref =
     report.section === "weekly"
-      ? report.weeklyType === "monthly"
-        ? "/weekly?tab=monthly"
-        : report.weeklyType === "event"
-          ? "/weekly?tab=event"
-          : "/weekly?tab=weekly"
+      ? "/weekly"
       : report.deepType === "company"
         ? "/deep/company"
         : report.deepType === "macro"
@@ -57,11 +53,7 @@ export default async function ReportPage({ params }: PageProps) {
 
   const backLabel =
     report.section === "weekly"
-      ? report.weeklyType === "monthly"
-        ? "정기 리포트 · 월간"
-        : report.weeklyType === "event"
-          ? "정기 리포트 · 이벤트"
-          : "정기 리포트 · 주간"
+      ? "정기 리포트"
       : report.deepType === "company"
         ? "심층 리서치 · 기업"
         : report.deepType === "macro"
