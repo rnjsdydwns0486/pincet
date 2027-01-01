@@ -10,7 +10,7 @@ as_of: "2026-12-29"
 pdf_label: "[기술] 우주 데이터센터 분석 — 심층 리포트 PDF"
 kpis:
   - label: "글로벌 DC 전력 (2030E)"
-    value: "945~1,000 TWh (2배 급증)"
+    value: "약 945 TWh (IEA, 2배 급증)"
   - label: "진공 복사 방열 (20°C)"
     value: "단면 356 · 양면 712 W/m²"
   - label: "궤도 vs 지상 비용 배수"
@@ -39,7 +39,7 @@ kpis:
 
 우주 데이터센터를 둘러싼 시장의 기대는 대개 다섯 가지 직관에 기대고 있다. 우주에는 24시간 태양광이 쏟아지고, 극저온 진공이 냉각을 해결해 주며, 지구의 땅이 부족해지면 클라우드 전체가 궤도로 옮겨갈 것이라는 서사다. 하지만 1차 공시와 물리 법칙을 대조해 보면, 통념과 실체 사이에는 꽤 깊은 간극이 드러난다.
 
-| 쟁점 영역 | 시장의 흔한 오해 | 물리·재무적 실체 (1차 근거) |
+| 쟁점 영역 | 시장의 흔한 오해 | 물리·재무적 실체 (1차 출처) |
 | --- | --- | --- |
 | 우주 냉각 | 영하 270도 우주에서는 냉각이 공짜 | 진공에서는 대류 냉각 불가. 20°C 방사율 0.85 기준 실효 방열이 단면 356.0 W/m² · 양면 711.9 W/m²에 불과하며 지구 적외선·알베도 열부하까지 존재 |
 | 지상 제약 본질 | 지구의 물리적 땅이 부족해 우주로 이동 | 절대 면적이 아니라 고압 송전망·담수·광통신·인허가가 결합된 입지(Powered Land) 고갈. 미국 경작지 $6,020/에이커 · 글로벌 DC 전력 2030년 945 TWh |
@@ -178,7 +178,7 @@ EU ASCEND 연구진은 2050년 장기 목표인 1,000 MW(1 GW) 궤도 데이터�
 
 수만 장의 GPU가 매 밀리초마다 가중치를 주고받아야 하는 대규모 프론티어 모델 학습은 위성 간 물리적 거리와 단일 노드 고장 리스크 때문에 궤도에서 사실상 불가능하다. 구글이 2027년 2기의 위성 간 레이저 링크 동기화 실증을 예고할 정도로 다중 연산 위성 클러스터링은 이제 막 파일럿 실증(부분 달성) 문턱을 넘으려는 단계다.
 
-반면 지구 관측 위성이 쏟아내는 방대한 원시 영상과 센서 데이터를 우주에서 바로 걸러 핵심 결과물만 지상으로 내려보내는 **궤도 엣지(Orbital Edge)**는 좁은 다운링크 대역폭을 정면으로 절약해 준다. 여기에 1967년 [UN 우주조약 제8조](https://www.unoosa.org/res/oosadoc/data/documents/2025/stspace/stspace61rev_3_0_html/stspace61rev03E.pdf)에 따라 궤도 자산이 등록국의 배타적 관할권 아래 놓이는 특성을 활용한 **소버린 AI(국방·금융·국가 기밀 백업)**, 그리고 즉각적 응답이 필요 없는 **지연 허용 배치 추론**이 궤도 연산의 실질적 무대로 압축된다.
+반면 지구 관측 위성이 쏟아내는 방대한 원시 영상과 센서 데이터를 우주에서 바로 걸러 핵심 결과물만 지상으로 내려보내는 **궤도 엣지(Orbital Edge)**는 좁은 다운링크 대역폭을 정면으로 절약해 준다. 여기에 1967년 [UN 우주조약 제8조](https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html)에 따라 궤도 자산이 등록국의 배타적 관할권 아래 놓이는 특성을 활용한 **소버린 AI(국방·금융·국가 기밀 백업)**, 그리고 즉각적 응답이 필요 없는 **지연 허용 배치 추론**이 궤도 연산의 실질적 무대로 압축된다.
 
 ---
 
@@ -295,5 +295,5 @@ EU ASCEND 연구진은 2050년 장기 목표인 1,000 MW(1 GW) 궤도 데이터�
 - Secure World Foundation (2026.03) — Blue Origin Project Sunrise(51,600기) FCC 신청 의견서 [공식 문서](https://www.swfound.org/publications-and-reports/swf-filing-comments-on-blue-origins-orbital-data-center-application)
 - American Astronomical Society (2026.11) — SpaceX 스타마인드 FCC 승인 관련 천문학계 공식 성명 [공식 성명](https://aas.org/press/spacex-data-center-fcc-approval)
 - ESA (2026.09) — ESA Space Environment Report 2026 (작동 위성 현황 및 궤도 잔해 경고) [공식 보고서](https://www.esa.int/articles/esa-space-environment-report-2026)
-- UNOOSA (2025) — 1967년 우주조약 제8조 등록국 관할권 조항 [원문 PDF](https://www.unoosa.org/res/oosadoc/data/documents/2025/stspace/stspace61rev_3_0_html/stspace61rev03E.pdf)
+- UNOOSA (2025) — 1967년 우주조약 제8조 등록국 관할권 조항 [원문 PDF](https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html)
 - FRED (2026.12) — 미국 10년물 국채금리 (DGS10) [공식 시계열](https://fred.stlouisfed.org/series/DGS10)

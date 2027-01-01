@@ -147,7 +147,7 @@ function ResponsiveTable({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Mobile: Stacked editorial cards (zero horizontal drag) */}
-      <div className="space-y-3 md:hidden">
+      <div className="space-y-3 md:hidden" aria-hidden="true">
         {rows.map((cells, rowIdx) => (
           <div
             key={rowIdx}

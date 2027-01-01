@@ -6,18 +6,27 @@ import {
   ArrowUpRight,
   Layers,
   Calendar,
-  Compass,
+  CalendarClock,
+  Instagram,
 } from "lucide-react";
-import { getAllReports, getWeeklyLibraryGroups } from "@/lib/reports";
+import {
+  formatReadingLength,
+  getAllReports,
+  getWeeklyLibraryGroups,
+} from "@/lib/reports";
+import { getCalendarEvents } from "@/lib/calendar";
 import { ReportCard } from "@/components/ReportCard";
+import { OpenSearchButton } from "@/components/OpenSearchButton";
 
 export default function HomePage() {
   const reports = getAllReports();
   const featured = reports.find((r) => r.featured) || reports[0];
-  const deepCount = reports.filter((r) => r.section === "deep").length;
+  const deepReports = reports.filter((r) => r.section === "deep");
+  const deepCount = deepReports.length;
+  const companyCount = deepReports.filter((r) => r.deepType === "company").length;
   const weeklyGroups = getWeeklyLibraryGroups();
-  const weeklyTotal = reports.filter((r) => r.section === "weekly").length;
-  const outlookCount = reports.filter((r) => r.section === "outlook").length;
+  const periodicTotal = reports.filter((r) => r.section === "weekly").length;
+  const calendarCount = getCalendarEvents().length;
 
   const recentHighlights = reports
     .filter((r) => r.slug !== featured?.slug)
@@ -28,9 +37,14 @@ export default function HomePage() {
       {/* Editorial Hero */}
       <section className="grid gap-10 border-b border-hairline py-14 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-12">
         <div className="lg:col-span-7">
-          <p className="text-xs font-medium uppercase tracking-widest text-accent">
-            US EQUITY &amp; DEEP TECH RESEARCH
-          </p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <p className="text-xs font-medium uppercase tracking-widest text-accent">
+              US EQUITY &amp; DEEP TECH RESEARCH
+            </p>
+            <span className="rounded-sm border border-accent/25 bg-accent-soft/60 px-2 py-0.5 text-[11px] font-medium text-accent">
+              회원가입·구독 없이 전체 무료 열람
+            </span>
+          </div>
           <h1 className="mt-4 text-4xl font-bold leading-[1.18] tracking-tight text-ink sm:text-5xl">
             환상을 걷어내고,
             <br />
@@ -44,9 +58,9 @@ export default function HomePage() {
 
           <div className="mt-8 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
             {[
-              { href: "/deep/sector", label: "심층 리서치" },
-              { href: "/weekly", label: "주간 · 이벤트" },
-              { href: "/outlook", label: "시장 전망" },
+              { href: "/deep", label: "심층 리서치" },
+              { href: "/weekly", label: "정기 리포트" },
+              { href: "/deep/macro", label: "거시 분석" },
               { href: "/calendar", label: "주요 일정" },
             ].map((btn) => (
               <Link
@@ -59,15 +73,28 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+
+          <div className="mt-4">
+            <a
+              href="https://www.instagram.com/pincet_research"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-sm border border-hairline bg-white/80 px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-accent/50 hover:text-accent"
+            >
+              <Instagram className="h-3.5 w-3.5 text-accent" />
+              <span>@pincet_research 인스타그램 바로가기</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
 
-        {/* Featured Latest Report Card */}
+        {/* Featured Report Card */}
         {featured && (
           <div className="lg:col-span-5">
             <div className="rounded-sm border border-hairline bg-white p-6 shadow-[0_10px_30px_rgba(20,20,19,0.04)]">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold uppercase tracking-wider text-accent">
-                  LATEST ISSUE
+                  FEATURED REPORT · 대표 리서치
                 </span>
                 <span className="text-muted tabular-nums">
                   {featured.date}
@@ -126,12 +153,9 @@ export default function HomePage() {
                 )}
               </div>
 
-              <p className="mt-3 flex items-center gap-1.5 text-[11px] text-muted">
+              <p className="mt-3 flex items-center gap-1.5 text-[11px] text-muted tabular-nums">
                 <Clock className="h-3 w-3" />
-                <span>
-                  약 {featured.readingTimeMin}분 분량 ·{" "}
-                  {(featured.charCount / 10000).toFixed(1)}만 자 원문
-                </span>
+                <span>{formatReadingLength(featured)}</span>
               </p>
             </div>
           </div>
@@ -158,72 +182,89 @@ export default function HomePage() {
               </div>
               <h3 className="mt-4 text-lg font-bold text-ink">심층 리서치</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                산업 총론·핵심 기술 병목([섹터 분석])과 개별 상장사 공시·밸류에이션([기업
-                분석]) 장문 아티클과 심층 리포트 PDF.
+                산업 총론·핵심 기술 병목([섹터]), 개별 상장사([기업]), 미국 증시
+                자본 사이클 전략([거시]) 장문 아티클과 심층 리포트 PDF.
               </p>
             </div>
-            <div className="mt-6 flex items-center gap-2 border-t border-hairline pt-4">
+            <div className="mt-6 grid grid-cols-3 gap-1.5 border-t border-hairline pt-4">
               <Link
                 href="/deep/sector"
-                className="flex-1 rounded-sm bg-paper px-3 py-2 text-center text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+                className="rounded-sm bg-paper px-2 py-2 text-center text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
               >
-                섹터 분석
+                섹터
               </Link>
               <Link
                 href="/deep/company"
-                className="flex-1 rounded-sm bg-paper px-3 py-2 text-center text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+                className="rounded-sm bg-paper px-2 py-2 text-center text-xs font-medium text-muted transition-colors hover:bg-ink hover:text-paper"
               >
-                기업 분석
+                {companyCount > 0 ? "기업" : "기업(준비)"}
+              </Link>
+              <Link
+                href="/deep/macro"
+                className="rounded-sm bg-paper px-2 py-2 text-center text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+              >
+                거시
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-sm border border-hairline bg-white p-6">
+            <div>
+              <div className="flex items-center justify-between">
+                <Calendar className="h-5 w-5 text-accent" />
+                <span className="text-xs text-muted">
+                  {weeklyGroups.length}개 주차 · {periodicTotal}편
+                </span>
+              </div>
+              <h3 className="mt-4 text-lg font-bold text-ink">정기 리포트</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                월간 종합 리포트, 매주 발행되는 주간 리포트, 12대 핵심 거시
+                지표(FOMC·물가·고용·경기) 이벤트 분석을 3개 탭으로 정리합니다.
+              </p>
+            </div>
+            <div className="mt-6 grid grid-cols-3 gap-1.5 border-t border-hairline pt-4">
+              <Link
+                href="/weekly?tab=monthly"
+                className="rounded-sm bg-paper px-2 py-2 text-center text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+              >
+                월간
+              </Link>
+              <Link
+                href="/weekly?tab=weekly"
+                className="rounded-sm bg-paper px-2 py-2 text-center text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+              >
+                주간
+              </Link>
+              <Link
+                href="/weekly?tab=event"
+                className="rounded-sm bg-paper px-2 py-2 text-center text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+              >
+                이벤트
               </Link>
             </div>
           </div>
 
           <Link
-            href="/weekly"
+            href="/calendar"
             className="group flex flex-col justify-between rounded-sm border border-hairline bg-white p-6 transition-colors hover:border-ink/40"
           >
             <div>
               <div className="flex items-center justify-between">
-                <Calendar className="h-5 w-5 text-accent" />
+                <CalendarClock className="h-5 w-5 text-accent" />
                 <span className="text-xs text-muted">
-                  {weeklyGroups.length}개 주차 · {weeklyTotal}편
+                  {calendarCount}건 일정
                 </span>
               </div>
               <h3 className="mt-4 text-lg font-bold text-ink group-hover:text-accent">
-                주간 · 이벤트 도서관
+                주요 일정
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                매주 발행되는 미국 증시 주간 리포트와 12대 핵심 거시 지표(FOMC·물가·고용·경기)
-                및 주요 이슈 브리핑을 주차별 서가로 묶어 정리합니다.
+                12대 핵심 거시 지표, 주요 빅테크 실적 발표, 미 국채 입찰, 수출통제·정책
+                분수령을 한국 시간(KST) 기준으로 정리합니다.
               </p>
             </div>
             <div className="mt-6 flex items-center justify-between border-t border-hairline pt-4 text-xs font-semibold text-ink">
-              <span>도서관 열기</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </div>
-          </Link>
-
-          <Link
-            href="/outlook"
-            className="group flex flex-col justify-between rounded-sm border border-hairline bg-white p-6 transition-colors hover:border-ink/40"
-          >
-            <div>
-              <div className="flex items-center justify-between">
-                <Compass className="h-5 w-5 text-accent" />
-                <span className="text-xs text-muted">
-                  {outlookCount > 0 ? `${outlookCount}편 발행` : "2027 전망 집필 중"}
-                </span>
-              </div>
-              <h3 className="mt-4 text-lg font-bold text-ink group-hover:text-accent">
-                시장 전망
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                연간·월간 미국 증시 전망과 현 시점 주목해야 할 핵심 섹터의 중장기
-                방향성을 짚어내는 전망 리포트 아카이브.
-              </p>
-            </div>
-            <div className="mt-6 flex items-center justify-between border-t border-hairline pt-4 text-xs font-semibold text-ink">
-              <span>전망 아카이브 보기</span>
+              <span>주요 일정 보기</span>
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </div>
           </Link>
@@ -241,13 +282,7 @@ export default function HomePage() {
               최근 발행 리포트
             </h2>
           </div>
-          <Link
-            href="/deep"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline"
-          >
-            <span>전체 보기</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          <OpenSearchButton label="전체 보기" />
         </div>
 
         <div className="mt-7 grid gap-6 md:grid-cols-3">
@@ -298,8 +333,8 @@ export default function HomePage() {
             </h3>
             <p className="mt-2.5 text-sm leading-relaxed text-muted">
               주간·전망 리포트에서는 막연한 낙관이나 비관을 배제합니다. Base·Bull·Bear
-              확률 시나리오와 함께 기본 뷰가 즉시 폐기되는 무효화 트리거(Invalidation
-              Trigger)를 사전에 못 박습니다.
+              확률 시나리오와 함께 기본 시나리오가 전환되는 핵심 점검 기준(Trigger)을
+              사전에 못 박습니다.
             </p>
           </div>
         </div>

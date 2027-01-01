@@ -310,7 +310,7 @@ export function CalendarBoard({ events }: CalendarBoardProps) {
                               )}
                               {ev.isBig6 && (
                                 <span className="rounded-sm border border-accent/30 bg-white px-1.5 py-0.5 font-semibold text-accent">
-                                  BIG 6
+                                  12대 지표
                                 </span>
                               )}
                               {ev.importance === "high" && !ev.isBig6 && (
@@ -413,7 +413,7 @@ export function CalendarBoard({ events }: CalendarBoardProps) {
                             </span>
                             {ev.isBig6 && (
                               <span className="rounded-sm border border-accent/30 bg-white px-1.5 py-0.5 font-semibold text-accent">
-                                BIG 6
+                                12대 지표
                               </span>
                             )}
                           </div>

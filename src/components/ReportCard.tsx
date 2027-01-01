@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, FileText, Clock } from "lucide-react";
-import type { ReportMeta } from "@/lib/reports";
+import { formatReadingLength, type ReportMeta } from "@/lib/report-utils";
 
 interface ReportCardProps {
   report: ReportMeta;
@@ -61,7 +61,7 @@ export function ReportCard({ report }: ReportCardProps) {
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1 tabular-nums">
             <Clock className="h-3.5 w-3.5" />
-            약 {report.readingTimeMin}분
+            {formatReadingLength(report)}
           </span>
           {report.pdfPath && (
             <span className="inline-flex items-center gap-1 font-medium text-accent">

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, Clock, Calendar, FileText } from "lucide-react";
-import { getAllReports, getReportBySlug } from "@/lib/reports";
+import { ArrowLeft, Clock, Calendar, FileText, Instagram, ArrowUpRight } from "lucide-react";
+import { formatReadingLength, getAllReports, getReportBySlug } from "@/lib/reports";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { PdfShowcaseCard } from "@/components/PdfShowcaseCard";
 import { TableOfContents } from "@/components/TableOfContents";
@@ -44,20 +44,28 @@ export default async function ReportPage({ params }: PageProps) {
 
   const backHref =
     report.section === "weekly"
-      ? "/weekly"
-      : report.section === "outlook"
-        ? "/outlook"
-        : report.deepType === "company"
-          ? "/deep/company"
+      ? report.weeklyType === "monthly"
+        ? "/weekly?tab=monthly"
+        : report.weeklyType === "event"
+          ? "/weekly?tab=event"
+          : "/weekly?tab=weekly"
+      : report.deepType === "company"
+        ? "/deep/company"
+        : report.deepType === "macro"
+          ? "/deep/macro"
           : "/deep/sector";
 
   const backLabel =
     report.section === "weekly"
-      ? "주간 · 이벤트 도서관"
-      : report.section === "outlook"
-        ? "시장 전망 아카이브"
-        : report.deepType === "company"
-          ? "심층 리서치 · 기업 분석"
+      ? report.weeklyType === "monthly"
+        ? "정기 리포트 · 월간"
+        : report.weeklyType === "event"
+          ? "정기 리포트 · 이벤트"
+          : "정기 리포트 · 주간"
+      : report.deepType === "company"
+        ? "심층 리서치 · 기업 분석"
+        : report.deepType === "macro"
+          ? "심층 리서치 · 거시 분석"
           : "심층 리서치 · 섹터 분석";
 
   return (
@@ -78,7 +86,7 @@ export default async function ReportPage({ params }: PageProps) {
             className={`rounded-sm px-2.5 py-0.5 font-semibold ${
               report.section === "deep"
                 ? "bg-accent-soft text-accent"
-                : report.section === "outlook"
+                : report.weeklyType === "monthly"
                   ? "bg-amber-50 text-amber-900"
                   : "bg-stone-100 text-stone-700"
             }`}
@@ -103,7 +111,7 @@ export default async function ReportPage({ params }: PageProps) {
           )}
           <span className="inline-flex items-center gap-1 text-muted tabular-nums">
             <Clock className="h-3.5 w-3.5" />
-            약 {report.readingTimeMin}분 ({(report.charCount / 10000).toFixed(1)}만 자)
+            {formatReadingLength(report)}
           </span>
         </div>
 
@@ -174,12 +182,34 @@ export default async function ReportPage({ params }: PageProps) {
               <p className="text-xs font-semibold tracking-tight text-accent">
                 아티클 전문
               </p>
-              <span className="text-xs text-muted">
-                · 약 {report.readingTimeMin}분 분량
+              <span className="text-xs text-muted tabular-nums">
+                · {formatReadingLength(report)}
               </span>
             </div>
           )}
           <MarkdownRenderer content={report.content} slug={report.slug} />
+
+          {/* Instagram Community CTA Banner */}
+          <div className="mt-14 flex flex-col justify-between gap-4 rounded-sm border border-accent/25 bg-white p-5 sm:flex-row sm:items-center sm:p-6">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-accent">
+                PINCET ON INSTAGRAM
+              </p>
+              <p className="mt-1 text-sm font-bold text-ink">
+                새 리포트 발행 알림과 핵심 요약 카드를 @pincet_research에서 받아보세요
+              </p>
+            </div>
+            <a
+              href="https://www.instagram.com/pincet_research"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-sm bg-ink px-4 py-2.5 text-xs font-medium text-paper transition-colors hover:bg-accent"
+            >
+              <Instagram className="h-3.5 w-3.5" />
+              <span>@pincet_research 바로가기</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
 
         <div className="lg:col-span-3">

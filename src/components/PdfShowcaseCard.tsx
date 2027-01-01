@@ -58,7 +58,7 @@ export function PdfShowcaseCard({
             ) : (
               <>
                 <Eye className="h-3.5 w-3.5" />
-                웹에서 미리보기
+                PDF 바로 보기
               </>
             )}
           </button>

@@ -1,8 +1,9 @@
 ---
 title: "26년 12월 미국 증시 월간 종합 리포트"
 subtitle: "금리 4.9%·매파 FOMC·301조 충격 속 SPX -7.63% 조정 — 밸류에이션 압축(16.6x)과 Tech IG 157bp 이원화, 2027년 월가 IB 목표치(7,700~9,000pt) 스펙트럼 분석."
-section: "outlook"
-track: "월간 전망"
+section: "weekly"
+weekly_type: "monthly"
+track: "월간 리포트"
 sector: "미국 증시 · 월간 종합"
 date: "2026-12-15"
 as_of: "2026-12-15"

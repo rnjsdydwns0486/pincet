@@ -11,19 +11,18 @@ import {
   Clock,
   Menu,
   ArrowUpRight,
+  Instagram,
 } from "lucide-react";
-import type { SearchableReport } from "@/lib/reports";
+import { formatReadingLength, type SearchableReport } from "@/lib/report-utils";
 
-interface HeaderProps {
-  searchableReports: SearchableReport[];
-}
-
-export function Header({ searchableReports }: HeaderProps) {
+export function Header() {
   const pathname = usePathname();
   const [deepMenuOpen, setDeepMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileDeepOpen, setMobileDeepOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchableReports, setSearchableReports] = useState<SearchableReport[]>([]);
+  const [searchLoaded, setSearchLoaded] = useState(false);
   const [query, setQuery] = useState("");
   const dropdownRef = useRef<HTMLDivElement>(null);
   const hoverOpenedAtRef = useRef<number>(0);
@@ -42,7 +41,7 @@ export function Header({ searchableReports }: HeaderProps) {
     if (!mobileMenuOpen) setMobileDeepOpen(false);
   }, [mobileMenuOpen]);
 
-  // Listen for custom open-search event (e.g. from homepage hero button)
+  // Listen for custom open-search event (e.g. from homepage hero or archive button)
   useEffect(() => {
     function handleOpenSearch() {
       setSearchOpen(true);
@@ -51,6 +50,26 @@ export function Header({ searchableReports }: HeaderProps) {
     return () =>
       window.removeEventListener("pincet:open-search", handleOpenSearch);
   }, []);
+
+  // Lazy-fetch search index when modal opens
+  useEffect(() => {
+    if (!searchOpen || searchLoaded) return;
+    let active = true;
+    fetch("/search-index.json")
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data: SearchableReport[]) => {
+        if (active && Array.isArray(data)) {
+          setSearchableReports(data);
+          setSearchLoaded(true);
+        }
+      })
+      .catch(() => {
+        if (active) setSearchLoaded(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [searchOpen, searchLoaded]);
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -99,8 +118,9 @@ export function Header({ searchableReports }: HeaderProps) {
   }, [query, searchableReports]);
 
   const isDeepActive = pathname.startsWith("/deep");
-  const isWeeklyActive = pathname.startsWith("/weekly");
-  const isOutlookActive = pathname.startsWith("/outlook");
+  const isWeeklyActive =
+    pathname.startsWith("/weekly") || pathname.startsWith("/outlook");
+  const isCalendarActive = pathname.startsWith("/calendar");
 
   return (
     <>
@@ -121,7 +141,7 @@ export function Header({ searchableReports }: HeaderProps) {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
+          <nav className="hidden items-center gap-5 text-sm font-medium md:flex lg:gap-7">
             {/* Deep Research Dropdown */}
             <div
               ref={dropdownRef}
@@ -160,7 +180,7 @@ export function Header({ searchableReports }: HeaderProps) {
 
               {deepMenuOpen && (
                 <div className="absolute left-0 top-full pt-1">
-                  <div className="w-52 rounded-sm border border-hairline bg-white p-1.5 shadow-lg">
+                  <div className="w-56 rounded-sm border border-hairline bg-white p-1.5 shadow-lg">
                     <Link
                       href="/deep/sector"
                       className={`block rounded-sm px-3 py-2.5 transition-colors hover:bg-paper ${
@@ -178,9 +198,25 @@ export function Header({ searchableReports }: HeaderProps) {
                         pathname === "/deep/company" ? "bg-accent-soft/60" : ""
                       }`}
                     >
-                      <p className="text-xs font-semibold text-ink">기업 분석</p>
+                      <div className="flex items-center justify-between">
+                        <p className="text-xs font-semibold text-ink">기업 분석</p>
+                        <span className="rounded-sm bg-paper px-1.5 py-0.5 text-[10px] text-muted">
+                          준비 중
+                        </span>
+                      </div>
                       <p className="mt-0.5 text-[11px] text-muted">
                         개별 기업 공시 · 밸류에이션 심층
+                      </p>
+                    </Link>
+                    <Link
+                      href="/deep/macro"
+                      className={`mt-0.5 block rounded-sm px-3 py-2.5 transition-colors hover:bg-paper ${
+                        pathname === "/deep/macro" ? "bg-accent-soft/60" : ""
+                      }`}
+                    >
+                      <p className="text-xs font-semibold text-ink">거시 분석</p>
+                      <p className="mt-0.5 text-[11px] text-muted">
+                        미국 증시 · 금리 · 자본 사이클 전략
                       </p>
                     </Link>
                     <div className="my-1 border-t border-hairline" />
@@ -203,23 +239,34 @@ export function Header({ searchableReports }: HeaderProps) {
                   : "text-muted hover:text-ink"
               }`}
             >
-              주간 · 이벤트
+              정기 리포트
             </Link>
 
             <Link
-              href="/outlook"
+              href="/calendar"
               className={`py-2 transition-colors ${
-                isOutlookActive
+                isCalendarActive
                   ? "font-semibold text-accent"
                   : "text-muted hover:text-ink"
               }`}
             >
-              시장 전망
+              주요 일정
             </Link>
           </nav>
 
-          {/* Right Actions: Search + Mobile Menu */}
+          {/* Right Actions: Instagram + Search + Mobile Menu */}
           <div className="flex items-center gap-2">
+            <a
+              href="https://www.instagram.com/pincet_research"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-hairline bg-white px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+              aria-label="@pincet_research 인스타그램"
+            >
+              <Instagram className="h-3.5 w-3.5 text-accent" />
+              <span className="hidden lg:inline">@pincet_research</span>
+            </a>
+
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -291,11 +338,29 @@ export function Header({ searchableReports }: HeaderProps) {
                         pathname === "/deep/company" ? "bg-accent-soft/60" : ""
                       }`}
                     >
-                      <p className="text-[13px] font-semibold text-ink">
-                        기업 분석
-                      </p>
+                      <div className="flex items-center justify-between">
+                        <p className="text-[13px] font-semibold text-ink">
+                          기업 분석
+                        </p>
+                        <span className="rounded-sm bg-paper px-1.5 py-0.5 text-[10px] text-muted">
+                          준비 중
+                        </span>
+                      </div>
                       <p className="mt-0.5 text-[11px] text-muted">
                         개별 기업 공시 · 밸류에이션 심층
+                      </p>
+                    </Link>
+                    <Link
+                      href="/deep/macro"
+                      className={`block rounded-sm px-2.5 py-2 transition-colors hover:bg-paper ${
+                        pathname === "/deep/macro" ? "bg-accent-soft/60" : ""
+                      }`}
+                    >
+                      <p className="text-[13px] font-semibold text-ink">
+                        거시 분석
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-muted">
+                        미국 증시 · 금리 · 자본 사이클 전략
                       </p>
                     </Link>
                     <Link
@@ -308,7 +373,7 @@ export function Header({ searchableReports }: HeaderProps) {
                 )}
               </div>
 
-              {/* 2. 주간 · 이벤트 */}
+              {/* 2. 정기 리포트 */}
               <div className="py-1">
                 <Link
                   href="/weekly"
@@ -316,20 +381,34 @@ export function Header({ searchableReports }: HeaderProps) {
                     isWeeklyActive ? "text-accent" : "text-ink"
                   }`}
                 >
-                  주간 · 이벤트
+                  정기 리포트
                 </Link>
               </div>
 
-              {/* 3. 시장 전망 */}
+              {/* 3. 주요 일정 */}
               <div className="py-1">
                 <Link
-                  href="/outlook"
+                  href="/calendar"
                   className={`block py-2.5 font-semibold transition-colors ${
-                    isOutlookActive ? "text-accent" : "text-ink"
+                    isCalendarActive ? "text-accent" : "text-ink"
                   }`}
                 >
-                  시장 전망
+                  주요 일정
                 </Link>
+              </div>
+
+              {/* 4. 인스타그램 */}
+              <div className="py-2">
+                <a
+                  href="https://www.instagram.com/pincet_research"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 py-1 text-xs font-semibold text-accent"
+                >
+                  <Instagram className="h-4 w-4" />
+                  <span>@pincet_research 인스타그램</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
               </div>
             </nav>
           </div>
@@ -353,7 +432,7 @@ export function Header({ searchableReports }: HeaderProps) {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="리포트 제목, 섹터(로보틱스·우주), 지표(PCE·GDP) 또는 키워드 검색..."
+                placeholder="리포트 제목, 섹터(로보틱스·우주), 거시, 지표(PCE·GDP) 검색..."
                 className="w-full bg-transparent text-sm text-ink placeholder:text-muted/70 focus:outline-none"
               />
               {query && (
@@ -377,12 +456,14 @@ export function Header({ searchableReports }: HeaderProps) {
 
             <div className="max-h-[60vh] overflow-y-auto p-3">
               <p className="px-2 pb-2 text-[11px] text-muted">
-                {query.trim()
-                  ? `검색 결과 ${searchResults.length}건`
-                  : `최근 리포트 (${searchableReports.length}건)`}
+                {!searchLoaded
+                  ? "검색 인덱스 불러오는 중..."
+                  : query.trim()
+                    ? `검색 결과 ${searchResults.length}건`
+                    : `전체 리포트 (${searchableReports.length}건)`}
               </p>
 
-              {searchResults.length === 0 ? (
+              {searchLoaded && searchResults.length === 0 ? (
                 <div className="py-10 text-center text-sm text-muted">
                   &ldquo;{query}&rdquo;와 일치하는 리포트가 없습니다.
                 </div>
@@ -416,13 +497,11 @@ export function Header({ searchableReports }: HeaderProps) {
                         </div>
 
                         <div className="flex shrink-0 flex-col items-end gap-1 text-[11px] text-muted">
-                          <span className="tabular-nums">
-                            {item.date}
-                          </span>
+                          <span className="tabular-nums">{item.date}</span>
                           <div className="flex items-center gap-2">
                             <span className="inline-flex items-center gap-0.5">
                               <Clock className="h-3 w-3" />
-                              {item.readingTimeMin}분
+                              {formatReadingLength(item)}
                             </span>
                             {item.hasPdf && (
                               <span className="inline-flex items-center gap-0.5 text-accent">

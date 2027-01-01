@@ -6,13 +6,19 @@ import { ReportCard } from "@/components/ReportCard";
 
 export const metadata: Metadata = {
   title: "기업 분석 · 심층 리서치",
-  description: "미국 개별 기업 SEC 공시·단위경제·밸류에이션 심층 분석 아카이브",
+  description: "미국 개별 기업 SEC 공시·단위경제·밸류에이션 심층 분석 아카이브.",
+  openGraph: {
+    title: "기업 분석 · 심층 리서치 · 핀셋(Pincet)",
+    description:
+      "섹터 밸류체인에서 초과 마진을 포획하는 핵심 상장사의 SEC 공시·현금흐름·밸류에이션을 검증합니다.",
+  },
 };
 
 export default function DeepCompanyPage() {
   const allDeep = getAllReports().filter((r) => r.section === "deep");
   const reports = allDeep.filter((r) => r.deepType === "company");
-  const sectorCount = allDeep.filter((r) => r.deepType !== "company").length;
+  const sectorCount = allDeep.filter((r) => r.deepType === "sector").length;
+  const macroCount = allDeep.filter((r) => r.deepType === "macro").length;
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
@@ -45,7 +51,13 @@ export default function DeepCompanyPage() {
             href="/deep/company"
             className="rounded-sm bg-ink px-3.5 py-2 text-xs font-semibold text-paper"
           >
-            기업 분석 ({reports.length})
+            {reports.length > 0 ? `기업 분석 (${reports.length})` : "기업 분석 (준비 중)"}
+          </Link>
+          <Link
+            href="/deep/macro"
+            className="rounded-sm border border-hairline bg-white px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-ink/40 hover:text-ink"
+          >
+            거시 분석 ({macroCount})
           </Link>
         </div>
       </div>

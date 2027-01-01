@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Instagram, Mail } from "lucide-react";
 
 export function Footer() {
   return (
@@ -16,7 +17,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-col items-start gap-2 text-xs text-muted sm:items-end">
+        <div className="flex flex-col items-start gap-3 text-xs text-muted sm:items-end">
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/deep/sector" className="hover:text-ink">
               섹터 분석
@@ -24,12 +25,33 @@ export function Footer() {
             <Link href="/deep/company" className="hover:text-ink">
               기업 분석
             </Link>
+            <Link href="/deep/macro" className="hover:text-ink">
+              거시 분석
+            </Link>
             <Link href="/weekly" className="hover:text-ink">
-              주간 · 이벤트
+              정기 리포트
             </Link>
-            <Link href="/outlook" className="hover:text-ink">
-              시장 전망
+            <Link href="/calendar" className="hover:text-ink">
+              주요 일정
             </Link>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="https://www.instagram.com/pincet_research"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline"
+            >
+              <Instagram className="h-3.5 w-3.5" />
+              <span>@pincet_research</span>
+            </a>
+            <a
+              href="mailto:rnjsdydwns0486@gmail.com"
+              className="inline-flex items-center gap-1.5 hover:text-ink"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              <span>이메일 문의</span>
+            </a>
           </div>
           <p className="text-[11px]">© 2026 Pincet Research.</p>
         </div>

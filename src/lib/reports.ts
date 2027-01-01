@@ -3,8 +3,8 @@ import path from "path";
 import matter from "gray-matter";
 
 export type ReportSection = "deep" | "weekly" | "outlook";
-export type DeepType = "sector" | "company";
-export type WeeklyType = "weekly" | "event";
+export type DeepType = "sector" | "company" | "macro";
+export type WeeklyType = "monthly" | "weekly" | "event";
 
 export interface ReportKpi {
   label: string;
@@ -22,11 +22,11 @@ export interface ReportMeta {
   title: string;
   subtitle: string;
   section: ReportSection; // "deep" | "weekly" | "outlook"
-  deepType?: DeepType; // "sector" | "company" (when section === "deep")
-  weeklyType?: WeeklyType; // "weekly" | "event" (when section === "weekly")
+  deepType?: DeepType; // "sector" | "company" | "macro" (when section === "deep")
+  weeklyType?: WeeklyType; // "monthly" | "weekly" | "event" (when section === "weekly")
   weekGroup?: string; // e.g. "2026년 11월 4주차"
   weekOrder?: string; // e.g. "2026-11-W4"
-  track: string; // e.g. "총론", "기술", "기업", "주간 리포트", "이벤트 분석", "시장 전망"
+  track: string; // e.g. "총론", "기술", "기업", "거시", "월간 리포트", "주간 리포트", "이벤트 분석"
   sector: string;
   date: string;
   asOf?: string;
@@ -34,6 +34,7 @@ export interface ReportMeta {
   charCount: number;
   pdfPath?: string;
   pdfLabel?: string;
+  pdfPages?: number;
   kpis?: ReportKpi[];
   executiveSummary?: string[];
   featured?: boolean;
@@ -58,8 +59,31 @@ export interface SearchableReport {
   sector: string;
   date: string;
   readingTimeMin: number;
+  charCount: number;
+  pdfPages?: number;
   hasPdf: boolean;
   searchText: string;
+}
+
+export function extractPdfPages(pdfLabel?: string): number | undefined {
+  if (!pdfLabel) return undefined;
+  const match = pdfLabel.match(/(\d+)\s*p\b/i);
+  return match ? Number(match[1]) : undefined;
+}
+
+export function formatReadingLength(report: {
+  readingTimeMin: number;
+  charCount: number;
+  pdfLabel?: string;
+  pdfPages?: number;
+}): string {
+  if (report.charCount < 5000) {
+    const pages = report.pdfPages ?? extractPdfPages(report.pdfLabel);
+    return pages
+      ? `약 ${report.readingTimeMin}분 요약 · PDF ${pages}p`
+      : `약 ${report.readingTimeMin}분 요약`;
+  }
+  return `약 ${report.readingTimeMin}분 (${(report.charCount / 10000).toFixed(1)}만 자)`;
 }
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "reports");
@@ -160,29 +184,42 @@ function buildReportMeta(
     section === "deep"
       ? data.deep_type === "company"
         ? "company"
-        : "sector"
+        : data.deep_type === "macro"
+          ? "macro"
+          : "sector"
       : undefined;
 
   const weeklyType: WeeklyType | undefined =
     section === "weekly"
       ? data.weekly_type === "event"
         ? "event"
-        : "weekly"
+        : data.weekly_type === "monthly"
+          ? "monthly"
+          : "weekly"
       : undefined;
 
   const pdfPath =
     typeof data.pdf === "string" ? data.pdf : findPdfInPublic(slug);
+  const pdfLabel = data.pdf_label ? String(data.pdf_label) : undefined;
+  const pdfPages =
+    typeof data.pdf_pages === "number"
+      ? data.pdf_pages
+      : extractPdfPages(pdfLabel);
 
   const defaultTrack =
     section === "weekly"
       ? weeklyType === "event"
         ? "이벤트 분석"
-        : "주간 리포트"
+        : weeklyType === "monthly"
+          ? "월간 리포트"
+          : "주간 리포트"
       : section === "outlook"
         ? "시장 전망"
         : deepType === "company"
           ? "기업"
-          : "섹터";
+          : deepType === "macro"
+            ? "거시"
+            : "섹터";
 
   return {
     slug,
@@ -200,7 +237,8 @@ function buildReportMeta(
     readingTimeMin,
     charCount,
     pdfPath,
-    pdfLabel: data.pdf_label ? String(data.pdf_label) : undefined,
+    pdfLabel,
+    pdfPages,
     kpis: Array.isArray(data.kpis) ? (data.kpis as ReportKpi[]) : undefined,
     executiveSummary: Array.isArray(data.executive_summary)
       ? data.executive_summary.map(String)
@@ -260,6 +298,19 @@ export function getSearchableReports(): SearchableReport[] {
       .trim()
       .slice(0, 4000);
 
+    const sectionTag =
+      meta.section === "deep"
+        ? meta.deepType === "company"
+          ? "심층 리서치 기업 분석"
+          : meta.deepType === "macro"
+            ? "심층 리서치 거시 분석"
+            : "심층 리서치 섹터 분석"
+        : meta.weeklyType === "monthly"
+          ? "정기 리포트 월간"
+          : meta.weeklyType === "event"
+            ? "정기 리포트 이벤트"
+            : "정기 리포트 주간";
+
     items.push({
       slug: meta.slug,
       title: meta.title,
@@ -272,8 +323,10 @@ export function getSearchableReports(): SearchableReport[] {
       sector: meta.sector,
       date: meta.date,
       readingTimeMin: meta.readingTimeMin,
+      charCount: meta.charCount,
+      pdfPages: meta.pdfPages,
       hasPdf: Boolean(meta.pdfPath),
-      searchText: `${meta.title} ${meta.subtitle} ${meta.sector} ${meta.track} ${meta.weekGroup || ""} ${cleanBody}`.toLowerCase(),
+      searchText: `${meta.title} ${meta.subtitle} ${meta.sector} ${meta.track} ${sectionTag} ${meta.weekGroup || ""} ${cleanBody}`.toLowerCase(),
     });
   }
 
@@ -296,13 +349,21 @@ export function getReportBySlug(slug: string): ReportFull | null {
   };
 }
 
+export function getMonthlyReports(): ReportMeta[] {
+  return getAllReports().filter(
+    (r) => r.section === "weekly" && r.weeklyType === "monthly"
+  );
+}
+
 export function getWeeklyLibraryGroups(): {
   weekOrder: string;
   weekGroup: string;
   weeklyReports: ReportMeta[];
   eventReports: ReportMeta[];
 }[] {
-  const all = getAllReports().filter((r) => r.section === "weekly");
+  const all = getAllReports().filter(
+    (r) => r.section === "weekly" && r.weeklyType !== "monthly"
+  );
   const map = new Map<
     string,
     {
