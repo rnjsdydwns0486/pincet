@@ -6,7 +6,7 @@ import { ReportCard } from "@/components/ReportCard";
 export const metadata: Metadata = {
   title: "심층 리서치",
   description:
-    "미국 주식·딥테크 섹터 분석, 개별 기업 분석, 거시경제·투자 전략 심층 리서치 아카이브.",
+    "미국 주식·딥테크 섹터, 개별 기업, 거시경제·투자 전략 심층 리서치 아카이브.",
   openGraph: {
     title: "심층 리서치 · 핀셋(Pincet)",
     description:
@@ -46,13 +46,13 @@ export default function DeepAllPage() {
             href="/deep/sector"
             className="rounded-sm border border-hairline bg-white px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-ink/40 hover:text-ink"
           >
-            섹터 분석 ({sectorCount})
+            섹터 ({sectorCount})
           </Link>
           <Link
             href="/deep/company"
             className="rounded-sm border border-hairline bg-white px-3.5 py-2 text-xs font-medium text-muted/80 transition-colors hover:border-ink/40 hover:text-ink"
           >
-            {companyCount > 0 ? `기업 분석 (${companyCount})` : "기업 분석 (준비 중)"}
+            {companyCount > 0 ? `기업 (${companyCount})` : "기업 (준비 중)"}
           </Link>
           <Link
             href="/deep/macro"

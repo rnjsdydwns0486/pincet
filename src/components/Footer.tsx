@@ -20,10 +20,10 @@ export function Footer() {
         <div className="flex flex-col items-start gap-3 text-xs text-muted sm:items-end">
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/deep/sector" className="hover:text-ink">
-              섹터 분석
+              섹터
             </Link>
             <Link href="/deep/company" className="hover:text-ink">
-              기업 분석
+              기업
             </Link>
             <Link href="/deep/macro" className="hover:text-ink">
               거시

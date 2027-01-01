@@ -5,10 +5,10 @@ import { getAllReports } from "@/lib/reports";
 import { ReportCard } from "@/components/ReportCard";
 
 export const metadata: Metadata = {
-  title: "기업 분석 · 심층 리서치",
+  title: "기업 · 심층 리서치",
   description: "미국 개별 기업 SEC 공시·단위경제·밸류에이션 심층 분석 아카이브.",
   openGraph: {
-    title: "기업 분석 · 심층 리서치 · 핀셋(Pincet)",
+    title: "기업 · 심층 리서치 · 핀셋(Pincet)",
     description:
       "섹터 밸류체인에서 초과 마진을 포획하는 핵심 상장사의 SEC 공시·현금흐름·밸류에이션을 검증합니다.",
   },
@@ -27,7 +27,7 @@ export default function DeepCompanyPage() {
           DEEP RESEARCH · COMPANY
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          기업 분석
+          기업
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
           섹터 밸류체인에서 초과 마진을 포획하는 핵심 상장사의 SEC 공시·현금흐름·단위경제·밸류에이션을
@@ -45,13 +45,13 @@ export default function DeepCompanyPage() {
             href="/deep/sector"
             className="rounded-sm border border-hairline bg-white px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-ink/40 hover:text-ink"
           >
-            섹터 분석 ({sectorCount})
+            섹터 ({sectorCount})
           </Link>
           <Link
             href="/deep/company"
             className="rounded-sm bg-ink px-3.5 py-2 text-xs font-semibold text-paper"
           >
-            {reports.length > 0 ? `기업 분석 (${reports.length})` : "기업 분석 (준비 중)"}
+            {reports.length > 0 ? `기업 (${reports.length})` : "기업 (준비 중)"}
           </Link>
           <Link
             href="/deep/macro"
@@ -84,7 +84,7 @@ export default function DeepCompanyPage() {
             href="/deep/sector"
             className="mt-6 inline-flex items-center gap-1.5 rounded-sm bg-ink px-4 py-2.5 text-xs font-medium text-paper transition-colors hover:bg-accent"
           >
-            <span>섹터 분석 먼저 보기</span>
+            <span>섹터 먼저 보기</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

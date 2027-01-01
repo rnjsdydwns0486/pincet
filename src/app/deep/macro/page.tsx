@@ -45,13 +45,13 @@ export default function DeepMacroPage() {
             href="/deep/sector"
             className="rounded-sm border border-hairline bg-white px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-ink/40 hover:text-ink"
           >
-            섹터 분석 ({sectorCount})
+            섹터 ({sectorCount})
           </Link>
           <Link
             href="/deep/company"
             className="rounded-sm border border-hairline bg-white px-3.5 py-2 text-xs font-medium text-muted/80 transition-colors hover:border-ink/40 hover:text-ink"
           >
-            {companyCount > 0 ? `기업 분석 (${companyCount})` : "기업 분석 (준비 중)"}
+            {companyCount > 0 ? `기업 (${companyCount})` : "기업 (준비 중)"}
           </Link>
           <Link
             href="/deep/macro"

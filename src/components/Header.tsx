@@ -187,7 +187,7 @@ export function Header() {
                         pathname === "/deep/sector" ? "bg-accent-soft/60" : ""
                       }`}
                     >
-                      <p className="text-xs font-semibold text-ink">섹터 분석</p>
+                      <p className="text-xs font-semibold text-ink">섹터</p>
                       <p className="mt-0.5 text-[11px] text-muted">
                         산업 총론 · 핵심 기술 병목 분석
                       </p>
@@ -199,7 +199,7 @@ export function Header() {
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <p className="text-xs font-semibold text-ink">기업 분석</p>
+                        <p className="text-xs font-semibold text-ink">기업</p>
                         <span className="rounded-sm bg-paper px-1.5 py-0.5 text-[10px] text-muted">
                           준비 중
                         </span>
@@ -326,7 +326,7 @@ export function Header() {
                       }`}
                     >
                       <p className="text-[13px] font-semibold text-ink">
-                        섹터 분석
+                        섹터
                       </p>
                       <p className="mt-0.5 text-[11px] text-muted">
                         산업 총론 · 핵심 기술 병목 분석
@@ -340,7 +340,7 @@ export function Header() {
                     >
                       <div className="flex items-center justify-between">
                         <p className="text-[13px] font-semibold text-ink">
-                          기업 분석
+                          기업
                         </p>
                         <span className="rounded-sm bg-paper px-1.5 py-0.5 text-[10px] text-muted">
                           준비 중
