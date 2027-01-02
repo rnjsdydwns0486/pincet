@@ -30,7 +30,15 @@ export default function PeriodicReportsPage() {
       sortDate: group.latestDate,
       group,
     })),
-  ].sort((a, b) => (a.sortDate < b.sortDate ? 1 : -1));
+  ].sort((a, b) => {
+    if (a.sortDate !== b.sortDate) {
+      return a.sortDate < b.sortDate ? 1 : -1;
+    }
+    if (a.kind !== b.kind) {
+      return a.kind === "monthly" ? -1 : 1;
+    }
+    return 0;
+  });
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
