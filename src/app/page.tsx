@@ -320,9 +320,9 @@ export default function HomePage() {
               틀릴 수 있는 조건까지 숫자로
             </h3>
             <p className="mt-2.5 text-sm leading-relaxed text-muted">
-              주간·전망 리포트에서는 막연한 낙관이나 비관을 배제합니다. Base·Bull·Bear
-              확률 시나리오와 함께 기본 시나리오가 전환되는 핵심 점검 기준(Trigger)을
-              사전에 못 박습니다.
+              미국증시 분석 등 정기 리포트에서는 막연한 낙관이나 비관을 배제합니다.
+              Base·Bull·Bear 확률 시나리오와 함께 기본 시나리오가 전환되는 핵심 점검
+              기준(Trigger)을 사전에 못 박습니다.
             </p>
           </div>
         </div>
