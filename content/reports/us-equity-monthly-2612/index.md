@@ -5,7 +5,7 @@ section: "weekly"
 weekly_type: "monthly"
 track: "월간 리포트"
 sector: "미국 증시 · 월간 종합"
-date: "2026-12-31"
+date: "2027-01-02"
 as_of: "2026-12-31"
 pdf_label: "26년 12월 미국 증시 월간 종합 리포트 — 10p PDF"
 kpis:
