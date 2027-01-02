@@ -54,7 +54,7 @@ export default function PeriodicReportsPage() {
         {timelineItems.map((item) => {
           if (item.kind === "monthly") {
             const report = item.report;
-            const [year, month] = report.date.split("-");
+            const [year, month] = (report.asOf || report.date).split("-");
             const monthLabel = `${year}년 ${Number(month)}월`;
             return (
               <section
